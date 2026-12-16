@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "need": {"type": ["string", "null"], "maxLength": 90},
+    "budget": {"type": ["string", "null"], "maxLength": 45},
+    "timeline": {"type": ["string", "null"], "maxLength": 45},
+    "decision_maker": {"type": ["string", "null"], "maxLength": 65},
+    "company": {"type": ["string", "null"], "maxLength": 65},
+    "location": {"type": ["string", "null"], "maxLength": 65}
+  },
+  "required": ["need", "budget", "timeline", "decision_maker", "company", "location"],
+  "additionalProperties": false
+}

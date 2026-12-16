@@ -1,0 +1,1 @@
+The previous output failed validation. Re-read the original message. Return exactly one JSON object with all six required keys. Each value must be null or a contiguous verbatim quote from the message. Do not include markup or commentary.

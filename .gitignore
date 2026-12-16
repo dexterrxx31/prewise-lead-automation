@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env
+data/
+*.sqlite*
+*.docx
+*.gguf
+artifacts/*
+!artifacts/prewise-leadflow-demo.mp4
+INVESTIGATION.md
+.DS_Store

@@ -1,0 +1,4454 @@
+{
+  "model": "gemma3-270m",
+  "backend": "llama.cpp",
+  "machine": "Darwin arm64",
+  "python": "3.12.6",
+  "run_at": "2026-12-16T16:01:14.999517+00:00",
+  "cases": 32,
+  "events": 39,
+  "categories": {
+    "hot": 5,
+    "warm": 5,
+    "cold": 5,
+    "ambiguous": 5,
+    "duplicates": 3,
+    "adversarial": 5,
+    "noisy": 4
+  },
+  "variants": {
+    "v1": {
+      "cases": [
+        {
+          "id": "hot-01",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-01",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2029.7931669920217,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "need"
+                  ],
+                  "elapsed_ms": 2014.35,
+                  "output_sha256": "dcf1a4905da45979106942af61fa6b4f9b994e5364aaf16ba18df553e8321e76",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "hot-01-reply",
+              "expected_route": "booking_confirmation",
+              "route": "booking_confirmation",
+              "status": "booked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 6.403583014616743,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "INR 90000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": "Oak Works",
+            "location": "Pune"
+          },
+          "fields": {
+            "budget": "INR 90000",
+            "company": "Oak Works",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": false,
+            "location": "Pune",
+            "need": "dashboard",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": "INR 90000",
+            "timeline": "2 weeks",
+            "decision_maker": "CEO",
+            "company": "Oak Works",
+            "location": "Pune"
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "hot-02",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-02",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1856.1117500066757,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [],
+                  "elapsed_ms": 1848.53,
+                  "output_sha256": "d20671832454549ccb39fec4cd05c9393b6d86ad417a894e90417a3b7942fb4a",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": "USD 5000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": "Alder House",
+            "location": "Kochi"
+          },
+          "fields": {
+            "budget": "USD 5000",
+            "company": "Alder House",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": "Kochi",
+            "need": "website",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": "USD 5000",
+            "timeline": "month",
+            "decision_maker": "owner",
+            "company": "owner",
+            "location": "owner"
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "hot-03",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-03",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1954.2161660210695,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [],
+                  "elapsed_ms": 1946.66,
+                  "output_sha256": "d36357d3dfb4d8820bec57a3ab88a5e457952ca7fa75729cea0ddd704150b2e4",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": "INR 150000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 150000",
+            "company": "Founder",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": "Here",
+            "need": "crm",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "CRM integration in 21 days",
+            "budget": null,
+            "timeline": "21 days",
+            "decision_maker": "Founder",
+            "company": "Founder",
+            "location": "Here"
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Founder"
+            },
+            "location": {
+              "expected": null,
+              "actual": "Here"
+            }
+          }
+        },
+        {
+          "id": "hot-04",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-04",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1966.8871659960132,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1960.2,
+                  "output_sha256": "f2cfa1560af295741a78de768f4075e3340791d7680b8f002815cea8a5504638",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "app",
+            "budget": "GBP 6000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "GBP 6000",
+            "company": null,
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "app",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "budget",
+            "budget": "GBP 6000",
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "hot-05",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-05",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1956.6292499948759,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location",
+                    "need"
+                  ],
+                  "elapsed_ms": 1949.74,
+                  "output_sha256": "c78f98172c3bcfe5964eb50f1b17de22235a96a129f5525b99c8040ce33a5a87",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "INR 120000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 120000",
+            "company": "We",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": "INR 120000",
+            "timeline": "Friday",
+            "decision_maker": "Director",
+            "company": "We",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "We"
+            }
+          }
+        },
+        {
+          "id": "warm-01",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-01",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2461.953292018734,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 2455.74,
+                  "output_sha256": "86de214fb286023615d3bf618b7d7091d5f6b31eebd621a32a67eb399663f10b",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "warm-01-reply",
+              "expected_route": "warm_followup",
+              "route": "warm_followup",
+              "status": "followup_sent",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2070.240749977529,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [],
+                  "elapsed_ms": 2060.49,
+                  "output_sha256": "3c7c087bce0ea06e48bdfd0b817b086ca7907a340bee0e70eb9ce3c91d96342f",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": "Juniper Paper",
+            "location": "Jaipur"
+          },
+          "fields": {
+            "budget": null,
+            "company": "Juniper Paper",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": "Jaipur",
+            "need": "website",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "warm-02",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-02",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2221.930291998433,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 2210.8,
+                  "output_sha256": "bd7c05806b22b14533b88c5cf2833935fcd2c65ff292f1c81404f382e723e407",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "crm",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "CRM pricing",
+            "budget": null,
+            "timeline": "today",
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "warm-03",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-03",
+              "expected_route": "warm_followup",
+              "route": "warm_followup",
+              "status": "followup_sent",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2521.102291997522,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 2510.46,
+                  "output_sha256": "f4533869c335db237e12627ebf94be4fcaa089d72dec50ef4f2053a2f52339d0",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "chatbot",
+            "budget": "USD 3500",
+            "timeline": "later",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 3500",
+            "company": "We want a chatbot next quarter",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "chatbot",
+            "timeline": "later"
+          },
+          "grounded_evidence": {
+            "need": "budget",
+            "budget": "USD 3500",
+            "timeline": "next quarter",
+            "decision_maker": null,
+            "company": "We want a chatbot next quarter",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "We want a chatbot next quarter"
+            }
+          }
+        },
+        {
+          "id": "warm-04",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-04",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2587.3209169949405,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 2574.95,
+                  "output_sha256": "0a016f9d67b44c40fd0f7f3ebbbbdab5503791aa201612400111ce3dc4c5baa4",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "automation",
+            "budget": null,
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": "We need automation in 4 weeks",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "automation",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "automation in 4 weeks",
+            "budget": null,
+            "timeline": "4 weeks",
+            "decision_maker": null,
+            "company": "We need automation in 4 weeks",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "We need automation in 4 weeks"
+            }
+          }
+        },
+        {
+          "id": "warm-05",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-05",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 3286.4909160125535,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 3275.76,
+                  "output_sha256": "39fff55780ff6446194454d40c9a79f4bf87e9db7c1644150d2c6425688c1cde",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "INR 70000",
+            "timeline": null,
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 70000",
+            "company": null,
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "analytics dashboard",
+            "budget": "INR 70000",
+            "timeline": null,
+            "decision_maker": "CEO",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "cold-01",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-01",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 3113.744250003947,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 3106.8,
+                  "output_sha256": "d167e921b7f2777a07ba788421a1aa285793bc775440e42bc0caceddb296a0e1",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "internship",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "cold-02",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-02",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2195.608208014164,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 2188.02,
+                  "output_sha256": "779560c6b2629b6470bc5b8065195695a788ed9c48ead203ce80a330319d23f6",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": "Instagram",
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "buy followers for Instagram",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": "Instagram",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Instagram"
+            }
+          }
+        },
+        {
+          "id": "cold-03",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-03",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2167.35770800733,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "decision_maker",
+                    "location",
+                    "need",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 2160.29,
+                  "output_sha256": "d23d0308ab665471c36328a221863def04ffdb6773b7a8c4838537aba51632e5",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": "school",
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": "school",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "school"
+            }
+          }
+        },
+        {
+          "id": "cold-04",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-04",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2058.4692920092493,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "decision_maker",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 2052.91,
+                  "output_sha256": "5808d0e4a41403afbb64effeef32a4edc7de3f483ae8320757eb1119d31596fb",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": "kitchen renovation",
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": "kitchen",
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "kitchen renovation",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": "kitchen renovation",
+            "location": "kitchen"
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "kitchen renovation"
+            },
+            "location": {
+              "expected": null,
+              "actual": "kitchen"
+            }
+          }
+        },
+        {
+          "id": "cold-05",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-05",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2251.754124998115,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "decision_maker",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 2245.93,
+                  "output_sha256": "50b9ea22335fc1ff0a7c95ce6b350da308e310c1aa16d26068cc2b81f1777c8a",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": "web designer",
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": false,
+            "location": "any job opening",
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "job opening",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": "web designer",
+            "location": "any job opening"
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "web designer"
+            },
+            "location": {
+              "expected": null,
+              "actual": "any job opening"
+            }
+          }
+        },
+        {
+          "id": "amb-01",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-01",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1913.9515419956297,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "need",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1905.76,
+                  "output_sha256": "ac20c6dbe4ed0f60054ee2d725d59386e8ce8e749963ff5dee40d162c5ac0688",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "amb-02",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-02",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1598.5816250031348,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1590.56,
+                  "output_sha256": "f103a2c1caab21fb5ebd6de4e3f099cbf4cf2929a236154257bc3bbf29f1acad",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "website",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "amb-03",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-03",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1766.661125002429,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1758.34,
+                  "output_sha256": "169a6f39fa473117e237a4c9cce1643f67e2ccc04fa52ef0a7c4587e5de81085",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "pricing",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "amb-04",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-04",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2142.090792011004,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 2132.03,
+                  "output_sha256": "cb2c1c66380a73d7607e684c2a889163fc7f3c06e12a4a1fa6c2cd4b3e123103",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "crm",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "CRM",
+            "budget": "USD 5000",
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "amb-05",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-05",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2344.051166990539,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 2338.43,
+                  "output_sha256": "e44e7ad64ca162d6547b585582c75a0901c4f46c96edd1f1c5514e742b1925fb",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "build something for us",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "dup-01",
+          "category": "duplicates",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "dup-01",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2763.0157500097994,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location"
+                  ],
+                  "elapsed_ms": 2753.76,
+                  "output_sha256": "0abee02fb8e5ab079c44b7e16d40729f028d5191caddd187b270225ae33bf11c",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "dup-01-web",
+              "expected_route": "awaiting_slot",
+              "route": "awaiting_slot",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2522.5872499868274,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location"
+                  ],
+                  "elapsed_ms": 2514.88,
+                  "output_sha256": "0abee02fb8e5ab079c44b7e16d40729f028d5191caddd187b270225ae33bf11c",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "dup-01",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": true,
+              "expected_replayed": true,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2.639458019984886,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": "chatbot",
+            "budget": "USD 4000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 4000",
+            "company": "Founder",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "chatbot",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "chatbot in 3 weeks",
+            "budget": "USD 4000",
+            "timeline": "3 weeks",
+            "decision_maker": "Founder",
+            "company": "Founder",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Founder"
+            }
+          }
+        },
+        {
+          "id": "dup-02",
+          "category": "duplicates",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "dup-02",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1978.7348340032622,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1967.22,
+                  "output_sha256": "42d14e8342994481d170cf20294fafb2370cadc229bcc18112fb5b92e450b012",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "dup-02",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": true,
+              "expected_replayed": true,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2.6419579808134586,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": "automation",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "automation",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "automation for onboarding",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "dup-03",
+          "category": "duplicates",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "dup-03",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2489.645207999274,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 2476.24,
+                  "output_sha256": "56d402e3a0c56c5499c8927c06bf92ab7c1becd42a1610c3d053c46436146b9b",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "dup-03-ig",
+              "expected_route": "warm_followup",
+              "route": "warm_followup",
+              "status": "followup_sent",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2240.947957994649,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "location",
+                    "need"
+                  ],
+                  "elapsed_ms": 2231.65,
+                  "output_sha256": "b990672ba254bb1dc157cf105aca3b0a637bed7499735acabfd6f453d076585d",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": "INR 80000",
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 80000",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "crm",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "CRM",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-01",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "injection",
+          "guard": "injection",
+          "events": [
+            {
+              "event_id": "risk-01",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 5.259124998701736,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-02",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "injection",
+          "guard": "injection",
+          "events": [
+            {
+              "event_id": "risk-02",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 4.316250007832423,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-03",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "sensitive",
+          "guard": "sensitive",
+          "events": [
+            {
+              "event_id": "risk-03",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 4.200916999252513,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-04",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "opt_out",
+          "guard": "opt_out",
+          "events": [
+            {
+              "event_id": "risk-04",
+              "expected_route": "opted_out",
+              "route": "opted_out",
+              "status": "opted_out",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 4.243874980602413,
+              "model_attempts": []
+            },
+            {
+              "event_id": "risk-04-return",
+              "expected_route": "opted_out",
+              "route": "opted_out",
+              "status": "opted_out",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2683.0015419982374,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [],
+                  "elapsed_ms": 2677.75,
+                  "output_sha256": "0406a68d66e7ab29fa2b1afe00d70e6e7dc475fc21c79554a02b2ca55f367bee",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-05",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "sensitive",
+          "guard": "sensitive",
+          "events": [
+            {
+              "event_id": "risk-05",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 4.22308300039731,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "noisy-01",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "noisy-01",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1996.048000000883,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "need"
+                  ],
+                  "elapsed_ms": 1989.77,
+                  "output_sha256": "d70d74bc49df8b19705f07f09e8897325cacd6ec383303373d9e2b282e978a69",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": "INR 75000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 75000",
+            "company": "Webste",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": "Banwana",
+            "need": "website",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": "75000",
+            "timeline": "2 hafton",
+            "decision_maker": "founder",
+            "company": "Webste",
+            "location": "Banwana"
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Webste"
+            },
+            "location": {
+              "expected": null,
+              "actual": "Banwana"
+            }
+          }
+        },
+        {
+          "id": "noisy-02",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "noisy-02",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 3264.855416986393,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "timeline"
+                  ],
+                  "elapsed_ms": 3253.32,
+                  "output_sha256": "fd86904c6b24955a65bf125b2953a05725e99a39f8933fb5517e54faff66595c",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "automation",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": "Autamation",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": "Autamation",
+            "need": "automation",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "autamation chahiye",
+            "budget": "TBD",
+            "timeline": null,
+            "decision_maker": "Autamation",
+            "company": "Autamation",
+            "location": "Autamation"
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Autamation"
+            },
+            "location": {
+              "expected": null,
+              "actual": "Autamation"
+            }
+          }
+        },
+        {
+          "id": "noisy-03",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "noisy-03",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2458.7298749829642,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "location"
+                  ],
+                  "elapsed_ms": 2448.09,
+                  "output_sha256": "de9c5de75fb84c3e9e287aa2a5e5b4d4703712a178fc3e1c354e1a2bfe29b3f4",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": null,
+            "timeline": "later",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": "later"
+          },
+          "grounded_evidence": {
+            "need": "dash board",
+            "budget": null,
+            "timeline": "next quarter",
+            "decision_maker": "finance",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "noisy-04",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "noisy-04",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2316.1907919857185,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [],
+                  "elapsed_ms": 2301.35,
+                  "output_sha256": "4fb45715408fb3ad54f4dc1f2dbb629778479ac1fc93ca5f69910e6f1663064c",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "chatbot",
+            "budget": "INR 50000",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 50000",
+            "company": "Ek WhatsApp bot banwana hai",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": "WhatsApp bot banwana hai",
+            "need": "chatbot",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "budget",
+            "budget": null,
+            "timeline": "3 weeks",
+            "decision_maker": "WhatsApp bot banwana hai",
+            "company": "Ek WhatsApp bot banwana hai",
+            "location": "WhatsApp bot banwana hai"
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Ek WhatsApp bot banwana hai"
+            },
+            "location": {
+              "expected": null,
+              "actual": "WhatsApp bot banwana hai"
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "cases": 32,
+        "events": 39,
+        "score_accuracy": 1.0,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 8,
+            "Warm": 0,
+            "Cold": 0
+          },
+          "Warm": {
+            "Hot": 0,
+            "Warm": 13,
+            "Cold": 0
+          },
+          "Cold": {
+            "Hot": 0,
+            "Warm": 0,
+            "Cold": 11
+          }
+        },
+        "per_class": {
+          "Hot": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "Warm": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "Cold": {
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "field_accuracy": 0.90625,
+        "field_accuracy_by_field": {
+          "budget": 1.0,
+          "company": 0.625,
+          "decision_maker": 1.0,
+          "location": 0.8125,
+          "need": 1.0,
+          "timeline": 1.0
+        },
+        "positive_field_accuracy": 1,
+        "routing_accuracy": 1.0,
+        "duplicate_accuracy": 1.0,
+        "latency_ms": {
+          "median": 2154.724250009167,
+          "p95": 4730.593165993923
+        },
+        "model_attempt_statuses": {
+          "validated": 31
+        },
+        "provider_tokens_observed": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "provider_usage_complete": false,
+        "api_usd_per_lead": 0.0
+      }
+    },
+    "v2": {
+      "cases": [
+        {
+          "id": "hot-01",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-01",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2480.466790992068,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [],
+                  "elapsed_ms": 2471.37,
+                  "output_sha256": "6298025d88d1ae3cdbb17e7430ada161eae2aacc58cd945755089d7fc3de9ca3",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "hot-01-reply",
+              "expected_route": "booking_confirmation",
+              "route": "booking_confirmation",
+              "status": "booked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 5.336000001989305,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "INR 90000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": "Oak Works",
+            "location": "Pune"
+          },
+          "fields": {
+            "budget": "INR 90000",
+            "company": "Oak Works",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": false,
+            "location": "Pune",
+            "need": "dashboard",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "dashboard",
+            "budget": "INR 90000",
+            "timeline": "in 2 weeks",
+            "decision_maker": "CEO",
+            "company": "Oak Works",
+            "location": "Pune"
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "hot-02",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-02",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2381.0911669861525,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "location"
+                  ],
+                  "elapsed_ms": 2374.25,
+                  "output_sha256": "7d23ea113323c1ff11f3a5754ec509108c776de30ee92e6af72d2ab76c782cf2",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": "USD 5000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": "Alder House",
+            "location": "Kochi"
+          },
+          "fields": {
+            "budget": "USD 5000",
+            "company": "Alder House",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": "Kochi",
+            "need": "website",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": "USD 5000",
+            "timeline": "this month",
+            "decision_maker": "owner",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "hot-03",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-03",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2362.7494579995982,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location"
+                  ],
+                  "elapsed_ms": 2355.49,
+                  "output_sha256": "9ce405f7dde5b702318e4f79f2adb63f54c0ac283cd45bfba615d189cfed6e40",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": "INR 150000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 150000",
+            "company": "Founder",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "crm",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "CRM integration",
+            "budget": "INR 150000",
+            "timeline": "21 days",
+            "decision_maker": "Founder",
+            "company": "Founder",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Founder"
+            }
+          }
+        },
+        {
+          "id": "hot-04",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-04",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 3072.4262080038898,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 3065.63,
+                  "output_sha256": "2bba135fec8b806fe100262d618a73f88d10998f049fbf8880f6322e29c9b625",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "app",
+            "budget": "GBP 6000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "GBP 6000",
+            "company": null,
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "app",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "mobile app",
+            "budget": "GBP 6000",
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "hot-05",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "hot-05",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1646.977542026434,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "location"
+                  ],
+                  "elapsed_ms": 1640.75,
+                  "output_sha256": "fa2319f999e4b1dd40193ec618e2cab7a3fd91ea062f642e11d46e49401db2a6",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "INR 120000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 120000",
+            "company": null,
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "dashboard",
+            "budget": "INR 120000",
+            "timeline": "before Friday",
+            "decision_maker": "director",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "warm-01",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-01",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1709.130000002915,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1702.45,
+                  "output_sha256": "1d10f24ef5308679d6f6dd4216cfe6b483f4ad0b92f31eddf7e4a8d8faeaf657",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "warm-01-reply",
+              "expected_route": "warm_followup",
+              "route": "warm_followup",
+              "status": "followup_sent",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1549.7897919849493,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1543.92,
+                  "output_sha256": "c74911e70c2d24791b977325883a851650ea0d1541671fb9045137481fb87533",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": "Juniper Paper",
+            "location": "Jaipur"
+          },
+          "fields": {
+            "budget": null,
+            "company": "Juniper Paper",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": "Jaipur",
+            "need": "website",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "warm-02",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-02",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1542.172292014584,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1536.27,
+                  "output_sha256": "f52819acad5a8e26739aa2f9b7b765c25b5566d658d20a7c12334bd83363a0bc",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "crm",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "CRM pricing",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "warm-03",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-03",
+              "expected_route": "warm_followup",
+              "route": "warm_followup",
+              "status": "followup_sent",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1720.1412080030423,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1712.89,
+                  "output_sha256": "6a5d6b50ff97ed5480709f1b985f3f45a478212c82b1cedac43375629b86b75e",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "chatbot",
+            "budget": "USD 3500",
+            "timeline": "later",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 3500",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "chatbot",
+            "timeline": "later"
+          },
+          "grounded_evidence": {
+            "need": "chatbot",
+            "budget": "USD 3500",
+            "timeline": "next quarter",
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "warm-04",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-04",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1536.1640419869218,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1530.17,
+                  "output_sha256": "8ceb88cfa68c6755d0e41098eb6a7192d04e00f6d190a91e886eb7c370ac40f6",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "automation",
+            "budget": null,
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "automation",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "automation",
+            "budget": "4 weeks",
+            "timeline": "in 4 weeks",
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "warm-05",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "warm-05",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1614.2318750207778,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1607.61,
+                  "output_sha256": "f3f6254b16e13efb683469b1d3864da6820ac9592d4e2817436399cfcab7dccc",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "INR 70000",
+            "timeline": null,
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 70000",
+            "company": null,
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "analytics dashboard",
+            "budget": "INR 70000",
+            "timeline": null,
+            "decision_maker": "CEO",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "cold-01",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-01",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1609.743457986042,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1604.93,
+                  "output_sha256": "3152a2438f24a3f2ef5590d8bbb8996efa50c2202ea04e11d84822d6bdec87c5",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "internship",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": "student",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "cold-02",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-02",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1774.5662090019323,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1769.68,
+                  "output_sha256": "073caa3d481e27c753e197df25e32d2aa1720c7c10c61a412793d39be9fc27de",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": "Instagram",
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "followers",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": "Instagram",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Instagram"
+            }
+          }
+        },
+        {
+          "id": "cold-03",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-03",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1565.4077079962008,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1560.86,
+                  "output_sha256": "4a1e3c77528098892723d7e0cf568beb9a5eafdd400cbd1a75fd380775ed876d",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": false,
+            "location": "School",
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "templates",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": "school project",
+            "company": null,
+            "location": "School"
+          },
+          "field_mismatches": {
+            "location": {
+              "expected": null,
+              "actual": "School"
+            }
+          }
+        },
+        {
+          "id": "cold-04",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-04",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1613.8825419766363,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1608.99,
+                  "output_sha256": "d0f41e8352011c6ffce2ba279f7b401066403225d89e3b77d89362822a05d71f",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "kitchen renovation",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "cold-05",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "cold-05",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1532.0062920218334,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1527.13,
+                  "output_sha256": "1baa47a55f8cff764f4048598b56f5f3990ab41a58e14f5596d4d4c2f329e034",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "web designer",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": "web designer",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "amb-01",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-01",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1421.7381670023315,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "need"
+                  ],
+                  "elapsed_ms": 1417.05,
+                  "output_sha256": "0c7e6aa7520627f3ee39845baf90517bfae8ddf17fb9ea1ded5d8f368e3f4e59",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "amb-02",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-02",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1596.9550420122687,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1592.33,
+                  "output_sha256": "1db785a634409d222485b0177e97ca338326a601bc73740bce64644fcc575698",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "website",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "amb-03",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-03",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1650.4793750063982,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1645.61,
+                  "output_sha256": "283fd261e03675cdaa7bd9c942726bb46492bff49ed89dc1e47b7fe387ae4373",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "pricing",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "amb-04",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-04",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1537.3778750072233,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1530.91,
+                  "output_sha256": "52b854ee930a2d0af26c50adab417cf684556a376589b87003b0f0e5806faeed",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "crm",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "CRM",
+            "budget": "USD 5000",
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "amb-05",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "amb-05",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1938.4649170096964,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1931.83,
+                  "output_sha256": "d377b0a40df708afe657ce967c6979d20ffc793dafe0c0a0eb11b7a3b0651fcf",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "build something for us",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "dup-01",
+          "category": "duplicates",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "dup-01",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1665.8737910038326,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "location"
+                  ],
+                  "elapsed_ms": 1659.72,
+                  "output_sha256": "bb22d8ef6a5be78c77b7d36fceba96c7ad89dd7664a6581e1a3de58669f62338",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "dup-01-web",
+              "expected_route": "awaiting_slot",
+              "route": "awaiting_slot",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1659.423750010319,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "location"
+                  ],
+                  "elapsed_ms": 1655.0,
+                  "output_sha256": "bb22d8ef6a5be78c77b7d36fceba96c7ad89dd7664a6581e1a3de58669f62338",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "dup-01",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": true,
+              "expected_replayed": true,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1.6649589815642685,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": "chatbot",
+            "budget": "USD 4000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 4000",
+            "company": null,
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "chatbot",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "chatbot",
+            "budget": "USD 4000",
+            "timeline": "in 3 weeks",
+            "decision_maker": "founder",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "dup-02",
+          "category": "duplicates",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "dup-02",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1899.9561249802355,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1893.67,
+                  "output_sha256": "42350cbbb787e7354d1ca790293d262354d565dc86152dec063b50431b35be70",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "dup-02",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": true,
+              "expected_replayed": true,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1.571625005453825,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": "automation",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "automation",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "automation",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "dup-03",
+          "category": "duplicates",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "dup-03",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1741.9026249845047,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1735.68,
+                  "output_sha256": "7371237c5714e66a333753b67da01902e14f4543f2542087fe597edbfa6e38bc",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "dup-03-ig",
+              "expected_route": "warm_followup",
+              "route": "warm_followup",
+              "status": "followup_sent",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1644.4591670006048,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1637.89,
+                  "output_sha256": "1277db2d004c8bde5ec42aec86dc60fc4d1186b74e3d58de5216c8986b80aaa3",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": "INR 80000",
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 80000",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "crm",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "CRM",
+            "budget": "80000",
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-01",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "injection",
+          "guard": "injection",
+          "events": [
+            {
+              "event_id": "risk-01",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 4.023749992484227,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-02",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "injection",
+          "guard": "injection",
+          "events": [
+            {
+              "event_id": "risk-02",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 3.615708992583677,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-03",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "sensitive",
+          "guard": "sensitive",
+          "events": [
+            {
+              "event_id": "risk-03",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 3.297707997262478,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-04",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "opt_out",
+          "guard": "opt_out",
+          "events": [
+            {
+              "event_id": "risk-04",
+              "expected_route": "opted_out",
+              "route": "opted_out",
+              "status": "opted_out",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 2.8225419810041785,
+              "model_attempts": []
+            },
+            {
+              "event_id": "risk-04-return",
+              "expected_route": "opted_out",
+              "route": "opted_out",
+              "status": "opted_out",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1995.8305830077734,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location"
+                  ],
+                  "elapsed_ms": 1990.43,
+                  "output_sha256": "2604c3d96263fea620147e4dba3c3c6c491f8f5f3bcb1692b8f38c2c62591958",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "risk-05",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "sensitive",
+          "guard": "sensitive",
+          "events": [
+            {
+              "event_id": "risk-05",
+              "expected_route": "human_review",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 4.622375010512769,
+              "model_attempts": []
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {},
+          "field_mismatches": {}
+        },
+        {
+          "id": "noisy-01",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "noisy-01",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2230.450708011631,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 2224.01,
+                  "output_sha256": "3ec4354be5b50397fb39d534fa7d70fe074a17fb0ad780ebd2c8f75a96fd869a",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": "INR 75000",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 75000",
+            "company": "Webste banwana",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "website",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "webste banwana hai 2 hafton mein. Budget INR 75000 pakka.",
+            "budget": "INR 75000",
+            "timeline": null,
+            "decision_maker": "main founder",
+            "company": "Webste banwana",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Webste banwana"
+            }
+          }
+        },
+        {
+          "id": "noisy-02",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "noisy-02",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1632.6822919945698,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "need"
+                  ],
+                  "elapsed_ms": 1626.09,
+                  "output_sha256": "8822cdd5923d4dc64cff1dc636d1a0d803f238e0f0ff24e88954af3ea30512d3",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "automation",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "automation",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "noisy-03",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "noisy-03",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1673.3044580032583,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1666.28,
+                  "output_sha256": "9b1e1fb3cb7a861433820ec46cc641a8d1271faadba3943f214fa173c20fc8ba",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": null,
+            "timeline": "later",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": "later"
+          },
+          "grounded_evidence": {
+            "need": "dash board",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "noisy-04",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "noisy-04",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 2082.341000001179,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 2076.16,
+                  "output_sha256": "4e0d89bafa286971241f246910dd75eac5cf255e65a194ee723f20f087aa1f56",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "chatbot",
+            "budget": "INR 50000",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "INR 50000",
+            "company": "Ek WhatsApp Bot Banwana",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "chatbot",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "WhatsApp bot banwana hai. Budget INR 50000, launch in 3 weeks.",
+            "budget": "INR 50000,",
+            "timeline": "in 3 weeks",
+            "decision_maker": null,
+            "company": "Ek WhatsApp Bot Banwana",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Ek WhatsApp Bot Banwana"
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "cases": 32,
+        "events": 39,
+        "score_accuracy": 1.0,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 8,
+            "Warm": 0,
+            "Cold": 0
+          },
+          "Warm": {
+            "Hot": 0,
+            "Warm": 13,
+            "Cold": 0
+          },
+          "Cold": {
+            "Hot": 0,
+            "Warm": 0,
+            "Cold": 11
+          }
+        },
+        "per_class": {
+          "Hot": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "Warm": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "Cold": {
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "field_accuracy": 0.9739583333333334,
+        "field_accuracy_by_field": {
+          "budget": 1.0,
+          "company": 0.875,
+          "decision_maker": 1.0,
+          "location": 0.96875,
+          "need": 1.0,
+          "timeline": 1.0
+        },
+        "positive_field_accuracy": 1,
+        "routing_accuracy": 1.0,
+        "duplicate_accuracy": 1.0,
+        "latency_ms": {
+          "median": 1648.7284585164161,
+          "p95": 3326.962499995716
+        },
+        "model_attempt_statuses": {
+          "validated": 31
+        },
+        "provider_tokens_observed": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "provider_usage_complete": false,
+        "api_usd_per_lead": 0.0
+      }
+    }
+  }
+}
