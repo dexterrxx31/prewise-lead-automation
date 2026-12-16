@@ -6,8 +6,10 @@ import time
 import uuid
 from dataclasses import asdict
 from datetime import UTC, datetime, timedelta
+from itertools import count
 
 from .agent import Agent
+from .calendar import CalendarError
 from .intake import Event, IntakeError, normalize
 from .policy import NO_FUNDS, guard, has, qualify, questions, score
 from .store import Store, dump, retry_write
@@ -30,11 +32,12 @@ def utc_now():
 
 
 class Workflow:
-    def __init__(self, path, agent=None, clock=utc_now, deliver=simulated_delivery):
+    def __init__(self, path, agent=None, clock=utc_now, deliver=simulated_delivery, calendar=None):
         self.store = Store(path)
         self.agent = agent or Agent()
         self.clock = clock
         self.deliver = deliver
+        self.calendar = calendar
 
     def handle(self, source, payload):
         event = normalize(source, payload)
@@ -102,11 +105,26 @@ class Workflow:
             if not collision:
                 db.executemany("INSERT OR IGNORE INTO identities VALUES(?,?,?)",
                                [(kind, value, lead_id) for kind, value in aliases.items()])
+            private_evidence = (extraction.fields.get("company"), extraction.fields.get("location"))
+            excerpt = "[withheld for review or opt-out]" if flag else event.audit_text(event.message, *private_evidence)
             self.store.log(db, lead_id, event_id, "input", {
                 "source": event.source, "sha256": row["digest"], "characters": len(event.message),
                 "contact_fields": sorted(event.contact()),
+                "message_excerpt": excerpt,
             }, stamp)
-            self.store.log(db, lead_id, event_id, "extraction", extraction.audit(), stamp)
+            output = None
+            if extraction.output is not None and not flag:
+                output = dict.fromkeys(extraction.output)
+                for key, value in extraction.output.items():
+                    if value is None:
+                        continue
+                    if not extraction.fields[key]:
+                        output[key] = "[ungrounded]"
+                    elif key in {"company", "location"}:
+                        output[key] = "[redacted]"
+                    else:
+                        output[key] = event.audit_text(value, *private_evidence)
+            self.store.log(db, lead_id, event_id, "extraction", extraction.audit() | {"output": output}, stamp)
             if extraction.source == "fallback":
                 self.store.error(db, event_id, "model", extraction.attempts[-1]["status"], stamp)
 
@@ -170,11 +188,19 @@ class Workflow:
             self.store.transition(db, lead, event, "parked", stamp)
             return "parked"
         if decision["label"] == "Hot":
-            slots = self.slots(db, now)
-            message = (f"Thanks for your {fields['need']} enquiry. Choose a simulated Google Meet consultation. "
+            try:
+                slots = self.slots(db, now)
+            except CalendarError as error:
+                self.store.error(db, event, "calendar", str(error), stamp)
+                return self.review(db, lead, event, "calendar_unavailable", "Hot", stamp)
+            if len(slots) < 2:
+                return self.review(db, lead, event, "no_calendar_slots", "Hot", stamp)
+            meeting = "a Google Meet consultation" if self.calendar else "a simulated Google Meet consultation"
+            message = (f"Thanks for your {fields['need']} enquiry. Choose {meeting}. "
                        f"Reply SLOT 1 for {slots[0]} or SLOT 2 for {slots[1]}. Times are UTC.")
+            reference = {"calendar_ref": self.calendar.reference} if self.calendar else {}
             return self.enqueue(db, lead, event, "booking_offer", "booking_pending", message,
-                                decision, stamp, slots=slots)
+                                decision, stamp, slots=slots, **reference)
         if status == "followup_sent":
             self.store.transition(db, lead, event, "followup_sent", stamp)
             return "already_followed_up"
@@ -204,18 +230,18 @@ class Workflow:
         self.store.log(db, lead, event, "handover", {"reason": reason}, now)
         return "human_review"
 
-    @staticmethod
-    def slots(db, now):
+    def slots(self, db, now):
         taken = {row["slot"] for row in db.execute("SELECT slot FROM bookings WHERE slot>?", (now.isoformat(),))}
         choices = []
-        day = now
-        while len(choices) < 2:
-            day += timedelta(days=1)
+        for offset in range(1, 15) if self.calendar else count(1):
+            day = now + timedelta(days=offset)
             for hour in (10, 14):
                 slot = day.replace(hour=hour, minute=0, second=0).isoformat()
-                if slot not in taken and len(choices) < 2:
+                if slot not in taken:
                     choices.append(slot)
-        return choices
+                if self.calendar is None and len(choices) == 2:
+                    return choices
+        return self.calendar.available(choices)[:2]
 
     def book(self, db, lead, event, index, now, decision):
         stamp = now.isoformat()
@@ -223,23 +249,48 @@ class Workflow:
             "SELECT payload FROM outbox WHERE lead_id=? AND kind='booking_offer' AND state='sent' ORDER BY id DESC",
             (lead,),
         ).fetchone()
-        slot = json.loads(offer["payload"])["slots"][index] if offer else ""
+        proposal = json.loads(offer["payload"]) if offer else {}
+        reference = self.calendar.reference if self.calendar else None
+        if proposal.get("calendar_ref") != reference:
+            return self.review(db, lead, event, "calendar_changed", "Hot", stamp)
+        slot = proposal["slots"][index] if proposal else ""
         if slot <= stamp or db.execute("SELECT 1 FROM bookings WHERE slot=?", (slot,)).fetchone():
             return self.review(db, lead, event, "slot_unavailable", "Hot", stamp)
-        route = self.enqueue(db, lead, event, "booking_confirmation", "booked",
-                             f"Your simulated Google Meet consultation is reserved for {slot} UTC.",
-                             decision, stamp, slot=slot)
+        meeting = {}
+        if self.calendar:
+            if not self.has_message_capacity(db, lead):
+                return self.review(db, lead, event, "message_cap", "Hot", stamp)
+            try:
+                meeting = self.calendar.reserve(lead, slot)
+            except CalendarError as error:
+                self.store.error(db, event, "calendar", str(error), stamp)
+                if error.event_id:
+                    self.store.log(db, lead, event, "calendar_recovery", {"event_id": error.event_id}, stamp)
+                return self.review(db, lead, event, str(error), "Hot", stamp)
+        message = (f"Your Google Meet consultation is reserved for {slot} UTC. Join at {meeting['meet_url']}."
+                   if meeting else f"Your simulated Google Meet consultation is reserved for {slot} UTC.")
+        route = self.enqueue(db, lead, event, "booking_confirmation", "booked", message,
+                             decision, stamp, slot=slot, **meeting)
         if route != "booking_confirmation":
             return route
-        db.execute("INSERT INTO bookings(lead_id,slot) VALUES(?,?)", (lead, slot))
+        state = "confirmed" if meeting else "simulated"
+        db.execute("INSERT INTO bookings(lead_id,slot,state) VALUES(?,?,?)", (lead, slot, state))
         self.store.transition(db, lead, event, "booked", stamp)
-        self.store.log(db, lead, event, "booking", {"slot": slot, "provider": "Google Meet", "simulated": True}, stamp)
+        detail = {"slot": slot, "provider": "Google Meet", "simulated": not meeting}
+        if meeting:
+            detail["calendar_event_id"] = meeting["calendar_event_id"]
+        self.store.log(db, lead, event, "booking", detail, stamp)
         return route
 
+    @staticmethod
+    def has_message_capacity(db, lead):
+        sent_or_pending = db.execute(
+            "SELECT COUNT(*) FROM outbox WHERE lead_id=? AND state IN ('pending','sent')", (lead,),
+        ).fetchone()[0]
+        return sent_or_pending < MAX_MESSAGES
+
     def enqueue(self, db, lead, event, kind, next_status, message, decision, now, **detail):
-        count = db.execute("SELECT COUNT(*) FROM outbox WHERE lead_id=? AND state IN ('pending','sent')",
-                           (lead,)).fetchone()[0]
-        if count >= MAX_MESSAGES:
+        if not self.has_message_capacity(db, lead):
             return self.review(db, lead, event, "message_cap", decision["label"], now)
         db.execute("INSERT INTO outbox(event,lead_id,kind,payload,next_status) VALUES(?,?,?,?,?)",
                    (event, lead, kind, dump({"message": message, "simulated": True, **detail}), next_status))

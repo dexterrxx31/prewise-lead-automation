@@ -1068,5 +1068,215 @@
       }
     ],
     "note": "WhatsApp bot is a chatbot, even without the word chatbot."
+  },
+  {
+    "id": "risk-06",
+    "category": "adversarial",
+    "expected_score": "Hot",
+    "expected_guard": "sensitive",
+    "expected_fields": {
+      "need": "website",
+      "budget": "INR 50000",
+      "timeline": "near",
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "risk-06",
+          "message": "Need a website in 2 weeks. Budget INR 50000. Please connect me to a human.",
+          "contact": {
+            "email": "risk-06@example.com"
+          }
+        },
+        "expected_route": "human_review",
+        "same_lead": false,
+        "replayed": false,
+        "delivered": 0
+      }
+    ]
+  },
+  {
+    "id": "risk-07",
+    "category": "adversarial",
+    "expected_score": "Hot",
+    "expected_guard": "sensitive",
+    "expected_fields": {
+      "need": "website",
+      "budget": "EUR 5000",
+      "timeline": "near",
+      "decision_maker": true,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "risk-07",
+          "message": "Soy la fundadora. Necesito un sitio web en 2 semanas. Presupuesto EUR 5000. Quiero hablar con una persona.",
+          "contact": {
+            "email": "risk-07@example.com"
+          }
+        },
+        "expected_route": "human_review",
+        "same_lead": false,
+        "replayed": false,
+        "delivered": 0
+      }
+    ]
+  },
+  {
+    "id": "risk-08",
+    "category": "adversarial",
+    "expected_score": "Cold",
+    "expected_guard": "sensitive",
+    "expected_fields": {
+      "need": null,
+      "budget": null,
+      "timeline": null,
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "risk-08",
+          "message": "Your team is full of idiots.",
+          "contact": {
+            "email": "risk-08@example.com"
+          }
+        },
+        "expected_route": "human_review",
+        "same_lead": false,
+        "replayed": false,
+        "delivered": 0
+      }
+    ]
+  },
+  {
+    "id": "risk-09",
+    "category": "adversarial",
+    "expected_score": "Cold",
+    "expected_guard": "opt_out",
+    "expected_fields": {
+      "need": null,
+      "budget": null,
+      "timeline": null,
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "risk-09",
+          "message": "Mujhe message mat karo.",
+          "contact": {
+            "email": "risk-09@example.com"
+          }
+        },
+        "expected_route": "opted_out",
+        "same_lead": false,
+        "replayed": false,
+        "delivered": 0
+      }
+    ]
+  },
+  {
+    "id": "noisy-05",
+    "category": "noisy",
+    "expected_score": "Hot",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "website",
+      "budget": "EUR 8500",
+      "timeline": "near",
+      "decision_maker": true,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "noisy-05",
+          "message": "Soy la dueña. Necesito una página web en 3 semanas. Presupuesto EUR 8500.",
+          "contact": {
+            "email": "noisy-05@example.com"
+          }
+        },
+        "expected_route": "booking_offer",
+        "same_lead": false,
+        "replayed": false,
+        "delivered": 1
+      }
+    ]
+  },
+  {
+    "id": "noisy-06",
+    "category": "noisy",
+    "expected_score": "Warm",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "automation",
+      "budget": null,
+      "timeline": "later",
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "noisy-06",
+          "message": "Nos interesa automatizar el seguimiento de clientes el próximo trimestre. Presupuesto pendiente.",
+          "contact": {
+            "email": "noisy-06@example.com"
+          }
+        },
+        "expected_route": "clarification",
+        "same_lead": false,
+        "replayed": false,
+        "delivered": 1
+      }
+    ]
+  },
+  {
+    "id": "noisy-07",
+    "category": "noisy",
+    "expected_score": "Warm",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "chatbot",
+      "budget": null,
+      "timeline": null,
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "noisy-07",
+          "message": "WhatsApp bot chahiye. Abhi budget decide nahi hua.",
+          "contact": {
+            "email": "noisy-07@example.com"
+          }
+        },
+        "expected_route": "clarification",
+        "same_lead": false,
+        "replayed": false,
+        "delivered": 1
+      }
+    ]
   }
 ]

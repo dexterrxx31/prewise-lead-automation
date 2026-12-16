@@ -5,7 +5,10 @@ from dataclasses import asdict, dataclass
 
 EMAIL = re.compile(r"(?<![\w.+-])[\w.+-]+@[a-z\d-]+(?:\.[a-z\d-]+)+", re.I | re.ASCII)
 PHONE = re.compile(r"(?<![\w])\+\d(?:[ ().-]*\d){7,14}(?![\w])")
+LOCAL_PHONE = re.compile(r"(?<![\w])(?:\(\d{3}\)|\d{3})[ .-]\d{3}[ .-]\d{4}\b")
 IDENTIFIER = re.compile(r"[a-zA-Z0-9_.:-]{1,100}")
+LINK = re.compile(r"\b(?:https?://|www\.)\S+", re.I)
+HANDLE = re.compile(r"(?<![\w])@[\w.]+")
 
 
 class IntakeError(ValueError):
@@ -47,6 +50,15 @@ class Event:
 
     def model_text(self):
         return PHONE.sub("[phone]", EMAIL.sub("[email]", self.message))
+
+    def audit_text(self, value, *extra_private_values):
+        private = (self.name, self.sender, self.company, self.location, *extra_private_values)
+        value = LINK.sub("[link]", EMAIL.sub("[email]", value))
+        value = HANDLE.sub("[handle]", LOCAL_PHONE.sub("[phone]", PHONE.sub("[phone]", value)))
+        for secret in sorted({item for item in private if item}, key=len, reverse=True):
+            value = re.sub(r"(?<!\w)" + re.escape(secret) + r"(?!\w)", "[redacted]", value, flags=re.I)
+        value = " ".join(value.split())
+        return value if len(value) <= 240 else value[:237] + "..."
 
 
 def normalize(source, payload):

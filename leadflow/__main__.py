@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 
 from .agent import Agent
+from .calendar import GoogleCalendar
+from .dashboard import export_dashboard
 from .intake import IntakeError, text
 from .workflow import Workflow
 
@@ -55,9 +57,19 @@ def main():
     review.add_argument("owner")
     commands.add_parser("recover")
     commands.add_parser("expire")
+    dashboard = commands.add_parser("dashboard")
+    dashboard.add_argument("--out", type=Path, default=Path("artifacts/dashboard.html"))
     args = parser.parse_args()
-    workflow = Workflow(args.db, Agent(args.prompt))
     try:
+        calendar = None
+        if args.command in {"ingest", "recover"}:
+            calendar_id = os.environ.get("LEADFLOW_GOOGLE_CALENDAR_ID")
+            token = os.environ.get("LEADFLOW_GOOGLE_ACCESS_TOKEN")
+            if bool(calendar_id) != bool(token):
+                raise IntakeError("set both Google Calendar environment variables, or leave both unset")
+            if calendar_id:
+                calendar = GoogleCalendar(calendar_id, token)
+        workflow = Workflow(args.db, Agent(args.prompt), calendar=calendar)
         if args.command == "ingest":
             payload = json.load(sys.stdin) if args.file == "-" else json.loads(Path(args.file).read_text())
             output = workflow.handle(args.source, payload)
@@ -67,6 +79,8 @@ def main():
             output = {"accepted": workflow.accept_review(args.lead_id, text(args.owner, "owner", 80, required=True))}
         elif args.command == "recover":
             output = {"recovered": workflow.recover()}
+        elif args.command == "dashboard":
+            output = {"dashboard": str(export_dashboard(workflow.store, args.out))}
         else:
             output = {"expired": workflow.expire()}
     except (IntakeError, OSError, sqlite3.Error, json.JSONDecodeError) as error:

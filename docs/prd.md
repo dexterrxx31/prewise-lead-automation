@@ -8,9 +8,9 @@ A small technology-services team receives enquiries on Instagram and its website
 
 - Capture both source formats and preserve source and activity history. Resolve one CRM record per matched email, phone, or Instagram sender. Show identity conflicts to the sales queue.
 - Extract a requested service, budget, delivery window, approver, company, location, and available contact information. Leave unknown fields empty.
-- Offer two consultation slots to eligible Hot leads. Confirm a selected free slot in the simulated calendar. Give Warm leads a personalized response or two clarification questions. Park Cold leads.
+- Offer two consultation slots to eligible Hot leads. Confirm a selected free slot in the simulation or the configured Google Calendar, where confirmation requires an actual Meet link. Give Warm leads a personalized response or two clarification questions. Park Cold leads.
 - Route complaints, legal concerns, abusive messages, requests for a person, ambiguous decisions, and exhausted delivery attempts to review. Opt-out immediately suppresses automated communication. A named coordinator accepts ownership from the queue.
-- Make a lead's score reason, confidence, activity trail, and routing outcome available from the CRM interface. Keep simulated replies visible in the demo outbox.
+- Make score reasons, confidence, status, and review ownership visible in the local dashboard. Keep activity and routing outcomes available in the CLI, and copy simulated replies to the outbox.
 
 ## Human workflow
 
@@ -33,4 +33,4 @@ False Hot routing wastes sales capacity. Start with a sandbox replay, then revie
 
 Cross-channel match errors can combine unrelated people. Require verified identity evidence before a live merge. Audit consent, add a contact correction and deletion procedure, restrict permissions, and define retention before real intake.
 
-Models and delivery providers can fail independently. Monitor queue age and oldest pending actions, and assign an owner to check dead letters. Verify calendar and messaging adapters with idempotent provider operations before enabling live send. Evaluate ambiguous wording and new languages on human-labelled examples before expanding coverage.
+Models, the calendar, and delivery providers can fail independently. Monitor queue age and oldest pending actions, and assign an owner to check dead letters and partial bookings. Run the Google Calendar smoke test against a dedicated calendar before using it in a pilot. Evaluate ambiguous wording and new languages on human-labelled examples before expanding coverage.

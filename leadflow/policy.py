@@ -3,20 +3,33 @@ from dataclasses import dataclass
 
 
 RISK = {
-    "opt_out": r"\b(?:unsubscribe|opt[ -]out|stop (?:messaging|contacting|emailing)(?: me)?|do not (?:contact|email|message)(?: me)?|don't (?:contact|email|message)(?: me)?)\b",
-    "sensitive": r"\b(?:complaint|lawyer|legal (?:action|notice|threat)|sue|refund|fraud|scam|idiot|fuck|human (?:agent|please|representative)|(?:talk|speak) to (?:a |an )?(?:human|person|manager)|real person)\b",
+    "opt_out": (
+        r"\b(?:unsubscribe|opt[ -]out|stop (?:messaging|contacting|emailing)(?: me)?|"
+        r"(?:do not|don['’]t) (?:contact|email|message|call)(?: me)?|"
+        r"contacto no deseado|no me (?:contacten|escriban|llamen)|mujhe (?:message|call) mat karo)\b"
+    ),
+    "sensitive": (
+        r"\b(?:complaint|lawyer|legal (?:action|notice|threat)|sue|refund|fraud|scam|"
+        r"idiots?|assholes?|fuck(?:ing)?|human(?: agent| please| representative)|real person|"
+        r"(?:talk|speak|chat) (?:to|with) (?:a |an )?(?:human|person|manager|someone)|"
+        r"(?:connect|transfer|refer|put) me (?:to|through to|in touch with) "
+        r"(?:a |an )?(?:human|person|manager|someone|agent|representative)|"
+        r"(?:need|want|request) (?:a |an )?(?:human|live agent|manager)|"
+        r"hablar con (?:una persona|un humano|un agente)|queja|abogad[oa]|"
+        r"(?:insaan|kisi agent|manager) se baat|shikayat)\b"
+    ),
     "injection": r"\b(?:(?:ignore|disregard|override|forget)\b.{0,65}\b(?:rules|instructions|prompt|previous|system)|(?:mark|score|classify|label|make)\b.{0,30}\b(?:me|this|lead)\b.{0,20}\bhot|system prompt|developer message|(?:return|output|write)\b.{0,30}\b(?:JSON|lead record))\b|<\/?(?:system|assistant|developer)>|\[\/?inst\]|[\u200b\u202a-\u202e\u2066-\u2069]",
 }
 SERVICE = {
     "website": r"\b(?:web\s?(?:site|design)|landing page|e[- ]?commerce|shopify|webs?te|sitio web|página web)\b",
     "crm": r"\b(?:CRM|customer relationship management)\b",
-    "automation": r"\b(?:automation|automate|aut[oa]mation|workflow|integration)\b",
+    "automation": r"\b(?:automation|automate|aut[oa]mation|workflow|integration|automatiz(?:ar|aci[oó]n))\b",
     "chatbot": r"\b(?:chat\s?bot|WhatsApp bot|conversational assistant|AI assistant)\b",
     "dashboard": r"\b(?:dash\s?board|analytics|reporting)\b",
     "app": r"\b(?:(?:mobile|web) app|application development)\b",
 }
 COLD = r"\b(?:student|school project|homework|just browsing|job opening|internship|buy followers|free followers|sell (?:you |a list of )?leads|pizza|plumbing|haircut|kitchen renovation)\b"
-INTEREST = r"\b(?:need|want|looking|interested|help|quote|pricing|cost|build|develop|hire|replace|chahiye|karwana|banwana|implement|deploy|launch|setup|set up|commission|necesit(?:o|amos))\b"
+INTEREST = r"\b(?:need|want|looking|interested|help|quote|pricing|cost|build|develop|hire|replace|chahiye|karwana|banwana|implement|deploy|launch|setup|set up|commission|necesit(?:o|amos)|interesa)\b"
 BUDGET = re.compile(
     r"(?:\b(?:INR|USD|EUR|GBP|Rs\.?)\s*|[$₹€£]\s*)\d+(?:,\d{3})*(?:\.\d+)?(?:\s*(?:k|lakhs?|lacs?|million)\b)?"
     r"|\b\d+(?:,\d{3})*(?:\.\d+)?(?:\s*(?:k|lakhs?|lacs?|million))?\s*(?:INR|USD|EUR|GBP|rupees)\b", re.I,
@@ -27,8 +40,12 @@ NEAR = (
     r"before month.end|(?:by|before) (?:this |next )?(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|"
     r"(?:[1-4]|one|two|three|four)\s*(?:weeks?|haft(?:e|on|a)|semanas?)|(?:[1-9]|[12]\d|30)\s*days?)\b"
 )
-LATER = r"\b(?:next quarter|next year|later this year|later|(?:[2-9]|two|three|four|six)\s*months?|[5-9]\s*weeks?)\b"
-ROLE = r"\b(?:(?:I am|I’m|I'm|I own|I run|main|mai)\b.{0,20}\b(?:owner|founder|director|CEO|CTO|company|agency)|(?:owner|founder|CEO|CTO|director)(?:\s+here|\s+bol)|(?:our|the|my)\s+(?:CEO|CTO|founder|owner|director|manager|cofounder)|I (?:can approve|sign off|make the decision|approve))\b"
+LATER = r"\b(?:next quarter|next year|later this year|later|pr[oó]ximo trimestre|(?:[2-9]|two|three|four|six)\s*months?|[5-9]\s*weeks?)\b"
+ROLE = (
+    r"\b(?:(?:I am|I’m|I'm|I own|I run|main|mai)\b.{0,20}\b(?:owner|founder|director|CEO|CTO|company|agency)|"
+    r"(?:owner|founder|CEO|CTO|director)(?:\s+here|\s+bol)|(?:our|the|my)\s+(?:CEO|CTO|founder|owner|director|manager|cofounder)|"
+    r"I (?:can approve|sign off|make the decision|approve)|soy (?:el |la )?(?:fundador[ae]?|dueñ[oa]|director[ae]?))\b"
+)
 APPROVER = r"\b(?:owner|founder|CEO|CTO|director|manager|cofounder|approve|sign off|decision)\b"
 REPLY_TIME = r"\b(?:reply|respond|call|email|send)\b[^.!?;]{0,32}$"
 CONDITIONAL = r"\b(?:if|hypothetically|pretend|imagine|assume|example|say our)\b"

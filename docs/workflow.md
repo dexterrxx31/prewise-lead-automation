@@ -10,7 +10,9 @@ Leadflow is a single-machine Python application. It accepts synthetic Instagram 
 | [Qualification agent](../leadflow/agent.py) and [prompt pack](../prompts/README.md) | Ask local llama.cpp or a compatible HTTP model for six bounded text fields. Validate the response and retain evidence that can be matched to the input. |
 | [Policy](../leadflow/policy.py) | Detect opt-outs and risky text, normalize evidence into commercial signals, score the lead, and choose clarification questions. |
 | [Workflow](../leadflow/workflow.py) | Resolve identities, apply the policy, create review or booking records, and dispatch simulated outbound messages. |
+| [Google Calendar adapter](../leadflow/calendar.py) | In opt-in mode, look up free slots, create a private calendar event with Meet conference data, and reconcile retries by provider event ID. |
 | [SQLite store](../leadflow/store.py) | Enforce unique event, identity, action, and booking keys. Record transitions and preserve failed intake events on disk when SQLite writes fail. |
+| [Dashboard](../leadflow/dashboard.py) | Export a searchable local snapshot with lead counts, status, score, and review ownership from SQLite. |
 | [Evaluation harness](../eval/run.py) | Run both prompt versions through the same workflow on separate, fresh databases and compare results against synthetic labels. |
 
 ## Event flow
@@ -36,14 +38,17 @@ flowchart TD
     R -->|Clear Cold lead| PARK["Park lead"]
     R -->|Warm with missing essentials| ASK["Queue clarification"]
     R -->|Warm ready for follow-up| FOLLOW["Queue approved follow-up"]
-    R -->|Hot| OFFER["Queue offer with two UTC slots"]
+    R -->|Hot| AVAIL{"Two available UTC slots?"}
+    AVAIL -->|Yes| OFFER["Queue slot offer"]
+    AVAIL -->|No or calendar error| REVIEW
     R -->|Booking reply| SLOT{"Selected slot still available?"}
-    SLOT -->|Yes| BOOK["Reserve slot and queue confirmation"]
+    SLOT -->|Yes| BOOK["Reserve slot and create Meet link in live mode"]
     SLOT -->|No| REVIEW
     ASK --> O["Persist outbox action with CRM changes"]
     FOLLOW --> O
     OFFER --> O
-    BOOK --> O
+    BOOK -->|Confirmed| O
+    BOOK -->|Calendar error or missing link| REVIEW
     O --> D["Recheck lead state and dispatch"]
     D -->|Success| S["Record simulated delivery and update status"]
     D -->|Opted out or under review| HOLD["Suppress queued action"]
@@ -60,7 +65,7 @@ Normal intake goes through `new -> qualifying -> scored` before routing. The sta
 
 | Route | Behavior |
 | --- | --- |
-| Hot | Offer two simulated UTC slots. A `SLOT 1` or `SLOT 2` reply is resolved against the most recent sent offer. A free slot is reserved and a simulated confirmation is queued. An expired or occupied slot goes to review. |
+| Hot | Offer two UTC slots using simulated inventory or Google Calendar availability. Resolve `SLOT 1` or `SLOT 2` against the latest sent offer. In live mode, recheck the selected slot and wait for a provider-returned Meet URL before queuing confirmation. The workflow hands expired slots, occupied slots, and calendar failures to sales. |
 | Warm | Ask up to two missing-detail questions in one message or send a service-specific follow-up. A timely reply can add evidence and trigger rescoring. The `expire` command parks unanswered clarifications after 48 hours. |
 | Cold | Park clear out-of-scope enquiries. Low-confidence leads go to review before the normal score-based route. |
 | Human review | Suppress pending sends and assign `sales_queue` if the lead has no owner. The `accept` command records the reviewer and acceptance timestamp. |
@@ -73,7 +78,8 @@ Automation requires confidence of at least 0.70 and is capped at three pending o
 - **Replay and identity.** The inbox key is `(source, event_id)`. A digest distinguishes an identical replay from a conflicting reuse of the key. Contact identity uses exact normalized email, international phone, or Instagram sender ID. One matched lead is reused. Multiple matches trigger review without merging existing records.
 - **Transaction boundaries.** Capture commits the inbox entry before inference. Qualification commits CRM changes, audit, the result, and any outbox action together. Delivery records are keyed by action ID, and simulated delivery and its state update commit together. A file lock serializes writers using the same database on one machine.
 - **Recovery.** Inference retries eligible failures up to three total attempts. An exhausted model call records an error and reduces score confidence. SQLite writes retry up to three times on the paths wrapped by `retry_write`. If database processing still fails and the filesystem is writable, `ingest` can spool the normalized event for `recover`, which replays capture and drains pending work. Each failed delivery attempt is logged. The third failure opens review.
-- **Audit and data.** The inbox clears its input body after processing. Pending events and recovery files can contain the normalized message and contact data. Email and phone found in message text are masked before inference. Activity records keep input and output fingerprints, model and prompt versions, validation outcomes, transitions, decisions, and delivery events.
-- **Simulation limits.** The outbox records delivery locally and the booking table holds simulated slots. Live adapters would need verified sender metadata, provider-side idempotency, and real calendar availability. Exact contact matching requires a shared identifier, and the file lock is scoped to a single host.
+- **Audit and data.** The inbox clears its input body after processing. Pending events and recovery files can contain the synthetic message and contact data. Email and international phone are masked before inference. The audit keeps a bounded redacted excerpt and structured output separately from fingerprints, validation outcomes, versions, decisions, and delivery events. It withholds content for guarded cases and marks unsupported model quotes as ungrounded.
+- **Calendar recovery.** The default books simulated slots. The optional provider checks actual availability and uses a deterministic event ID so a CRM retry can reconcile an existing Google Calendar event. A provider failure or an unconfirmed conference link creates a sales review. See [Google Meet setup](google-meet.md).
+- **Deployment boundaries.** The outbox records delivery locally. Actual messaging needs verified sender metadata and provider-side delivery idempotency. Exact contact matching requires a shared identifier, and the file lock is scoped to one host.
 
 Update this reference when component responsibilities, state transitions, persistence, or recovery change. Record the decision, reason, and verification outcome in the local `INVESTIGATION.md`.

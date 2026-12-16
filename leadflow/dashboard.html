@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leadflow dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 24px; background: #f5f7fb; color: #16253a;
+      font: 1rem/1.45 system-ui, sans-serif;
+    }
+    main { max-width: 1280px; margin: auto; }
+    h1 { margin: 0 0 4px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
+    p { margin: 0; color: #455770; }
+    dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0; }
+    dl div, section { background: white; border: 1px solid #dce3ee; border-radius: 12px; }
+    dl div { padding: 16px; }
+    dt { font-size: .9rem; color: #455770; }
+    dd { margin: 4px 0 0; font-weight: 700; font-size: 1.7rem; line-height: 1; }
+    section { overflow: hidden; }
+    .filters { padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
+    label { display: grid; align-content: start; gap: 5px; font-size: .875rem; font-weight: 600; }
+    input, select {
+      min-height: 40px; max-width: 100%; min-width: 140px; background: white; color: #16253a;
+      border: 1px solid #8193ae; border-radius: 6px; padding: 6px 10px; font: inherit;
+    }
+    input { width: 230px; }
+    :focus-visible { outline: 3px solid #1854a1; outline-offset: 2px; }
+    .results { padding: 0 16px 14px; font-size: .875rem; }
+    .table-region { overflow-x: auto; }
+    table { width: 100%; min-width: 820px; border-collapse: collapse; text-align: left; }
+    th { font-size: .875rem; background: #e9eff8; white-space: nowrap; }
+    th, td { padding: 10px 12px; border-top: 1px solid #dce3ee; vertical-align: top; }
+    td { font-size: .875rem; overflow-wrap: anywhere; }
+    td:nth-child(-n+6) { white-space: nowrap; }
+    td:nth-child(7) { min-width: 100px; }
+    tr[data-status="review"] td:first-child { border-left: 4px solid #a2520c; }
+    @media (max-width: 600px) { body { padding: 24px 12px; } dl { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Leadflow dashboard</h1>
+    <p>CRM snapshot. Run the dashboard command again to refresh.</p>
+    <dl aria-label="Lead summary">$summary</dl>
+    <section aria-label="Lead records">
+      <div class="filters">
+        <label>Filter leads<input id="search" type="search" placeholder="ID, owner, or reason"></label>
+        <label>Status<select id="status"><option value="">All statuses</option>$options</select></label>
+      </div>
+      <p id="results" class="results" aria-live="polite"></p>
+      <div class="table-region" role="region" aria-label="Lead table" tabindex="0">
+        <table aria-label="Leads and review status">
+          <thead>
+            <tr><th scope="col">Lead ID</th><th scope="col">Source</th><th scope="col">Score</th>
+              <th scope="col">Confidence</th><th scope="col">Status</th><th scope="col">Review priority</th>
+              <th scope="col">Owner</th><th scope="col">Reason</th></tr>
+          </thead>
+          <tbody>$rows</tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    const search = document.querySelector("#search");
+    const statusFilter = document.querySelector("#status");
+    const results = document.querySelector("#results");
+    const rows = [...document.querySelectorAll("tbody tr")];
+    function filterLeads() {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      for (const row of rows) {
+        const matchesStatus = !statusFilter.value || statusFilter.value === row.dataset.status;
+        row.hidden = !matchesStatus || !row.textContent.toLowerCase().includes(query);
+        if (!row.hidden) visible += 1;
+      }
+      results.textContent = visible ? visible + " of " + rows.length + " leads" : "No matching leads";
+    }
+    search.addEventListener("input", filterLeads);
+    statusFilter.addEventListener("change", filterLeads);
+    filterLeads();
+  </script>
+</body>
+</html>

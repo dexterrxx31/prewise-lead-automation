@@ -12,5 +12,6 @@ The walkthrough shows real CLI calls against a disposable SQLite database with l
 | 2:07 | Cold Instagram enquiry is parked without a message |
 | 2:29 | Website prompt injection is blocked and routed to human review |
 | 2:57 | CRM status and ownership for all four leads |
+| 3:18 | Local dashboard for the same four leads |
 
 Use the [README replay commands](../README.md#replay-the-walkthrough) to run the same sequence. For the live interview, open a lead with `python3 -m leadflow crm LEAD_ID`, then show the decision history or replay a sample webhook. The first decision and action remain linked to the original event key.

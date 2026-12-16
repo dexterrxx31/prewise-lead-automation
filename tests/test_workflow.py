@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from leadflow.__main__ import inspect
 from leadflow.agent import Agent, FIELDS, InvalidOutput, parse_output
+from leadflow.dashboard import export_dashboard
 from leadflow.intake import IntakeError
 from leadflow.workflow import DeliveryError, Workflow
 
@@ -150,6 +151,65 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result["route"], "human_review")
         self.assertEqual(self.count("deliveries"), 1)
 
+    def test_request_for_a_person_overrides_hot_signals(self):
+        def must_not_run(system, user):
+            self.fail("sensitive input was sent to the model")
+
+        self.flow.agent = Agent(complete=must_not_run)
+        for index, request in enumerate((
+            "Please connect me to a human.",
+            "Transfer me to a manager.",
+            "Quiero hablar con una persona.",
+            "Mujhe insaan se baat karni hai.",
+        )):
+            with self.subTest(request=request):
+                lead = self.flow.handle("website", website(f"human-{index}", f"{HOT} {request}",
+                                                          f"human-{index}@example.test"))
+                self.assertEqual((lead["score"]["label"], lead["route"], lead["guard"]),
+                                 ("Hot", "human_review", "sensitive"))
+                self.assertNotIn("action", lead)
+        self.assertEqual(self.count("deliveries"), 0)
+
+    def test_audit_keeps_readable_evidence_and_masks_contacts(self):
+        def complete(system, user):
+            payload = dict.fromkeys(FIELDS) | {
+                "need": "website", "decision_maker": "Nina Rao, CEO", "company": "Quarry Studio",
+                "location": "Pune", "timeline": "tomorrow",
+            }
+            return json.dumps(payload), None
+
+        self.flow.agent = Agent(complete=complete)
+        payload = website("audit", "Nina Rao, CEO of Quarry Studio in Pune, needs a website. "
+                          "Contact nina@example.test or +1 (202) 555-0199. See https://example.test/a.")
+        payload["contact"]["name"] = "Nina Rao"
+        lead = self.flow.handle("website", payload)
+        history = {item["kind"]: item["detail"] for item in inspect(self.flow, lead["lead_id"])["history"]}
+        excerpt = history["input"]["message_excerpt"]
+        output = history["extraction"]["output"]
+        self.assertIn("needs a website", excerpt)
+        self.assertIn("[email] or [phone]", excerpt)
+        self.assertEqual(output["need"], "website")
+        self.assertEqual(output["decision_maker"], "[redacted], CEO")
+        self.assertEqual(output["company"], "[redacted]")
+        self.assertEqual(output["location"], "[redacted]")
+        self.assertEqual(output["timeline"], "[ungrounded]")
+        for private in ("Nina Rao", "Quarry Studio", "Pune", "nina@example.test", "555-0199", "https://example.test"):
+            self.assertNotIn(private, json.dumps(history))
+
+    def test_dashboard_shows_review_and_escapes_owner(self):
+        lead = self.flow.handle("website", website("handover", "Please connect me to a human."))
+        path = self.db.with_name("report.html")
+        pending = export_dashboard(self.flow.store, path).read_text()
+        self.assertIn("<dt>Waiting for review</dt><dd>1</dd>", pending)
+        self.assertIn("<td>High</td>", pending)
+        self.assertNotIn("nina@example.test", pending)
+
+        self.assertTrue(self.flow.accept_review(lead["lead_id"], "<b>Coordinator</b>"))
+        accepted = export_dashboard(self.flow.store, path).read_text()
+        self.assertIn("<dt>Waiting for review</dt><dd>0</dd>", accepted)
+        self.assertIn("&lt;b&gt;Coordinator&lt;/b&gt;", accepted)
+        self.assertNotIn("<b>Coordinator</b>", accepted)
+
     def test_clarification_reply_retains_prior_evidence(self):
         first = self.flow.handle("website", website("first", "I am the owner. I need a website."))
         self.assertEqual(first["route"], "clarification")
@@ -246,6 +306,11 @@ class WorkflowTests(unittest.TestCase):
     def test_extra_schema_fields_are_rejected(self):
         with self.assertRaisesRegex(InvalidOutput, "schema_keys"):
             parse_output(json.dumps(dict.fromkeys(FIELDS) | {"action": "send"}))
+
+    def test_duplicate_schema_fields_are_rejected(self):
+        duplicate = json.dumps(dict.fromkeys(FIELDS))[:-1] + ', "need": "website"}'
+        with self.assertRaisesRegex(InvalidOutput, "schema_keys"):
+            parse_output(duplicate)
 
 
 if __name__ == "__main__":

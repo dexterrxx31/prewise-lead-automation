@@ -19,17 +19,24 @@ class InvalidOutput(ValueError):
     pass
 
 
+def unique_object(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise InvalidOutput("schema_keys")
+    return result
+
+
 def parse_output(raw):
     clean = raw.strip()
     try:
-        value = json.loads(clean)
+        value = json.loads(clean, object_pairs_hook=unique_object)
     except json.JSONDecodeError:
         # A valid object may be wrapped in Markdown fences by a chat model.
         fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", clean, re.S | re.I)
         if not fenced:
             raise InvalidOutput("malformed_json") from None
         try:
-            value = json.loads(fenced.group(1))
+            value = json.loads(fenced.group(1), object_pairs_hook=unique_object)
         except json.JSONDecodeError:
             raise InvalidOutput("malformed_json") from None
     if not isinstance(value, dict) or set(value) != set(FIELDS):
@@ -59,6 +66,7 @@ class Extraction:
     attempts: list
     ok: bool
     source: str = "model"
+    output: dict | None = None
 
     def audit(self):
         # Exact quotes may contain personal data. Record their verification result and digests.
@@ -144,7 +152,7 @@ class Agent:
                     key for key in FIELDS if value[key] and not grounded[key]
                 )
                 record["status"] = "validated"
-                return Extraction(grounded, self.model, self.prompt, attempts, True)
+                return Extraction(grounded, self.model, self.prompt, attempts, True, output=value)
             except InvalidOutput as error:
                 record["status"] = str(error)
             except (TimeoutError, subprocess.TimeoutExpired):

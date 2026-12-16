@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -223,13 +224,15 @@ def main():
         value is not None and math.isfinite(value) and value >= 0 for value in pricing
     ):
         parser.error("provide two finite, nonnegative token prices")
-    dataset = json.loads(DATASET.read_text())
+    dataset_bytes = DATASET.read_bytes()
+    dataset = json.loads(dataset_bytes)
     result = {
         "model": Agent().model,
         "backend": "llama.cpp" if local else "HTTP",
         "machine": f"{platform.system()} {platform.machine()}",
         "python": platform.python_version(),
         "run_at": datetime.now(UTC).isoformat(),
+        "dataset_sha256": hashlib.sha256(dataset_bytes).hexdigest(),
         "cases": len(dataset),
         "events": sum(len(case["events"]) for case in dataset),
         "categories": dict(Counter(case["category"] for case in dataset)),
