@@ -141,7 +141,14 @@ def calculate(cases, backend, pricing):
         "score_accuracy": sum(matrix[label][label] for label in LABELS) / len(cases),
         "confusion_matrix": matrix, "per_class": precision_recall,
         "field_accuracy": statistics.mean(fields.values()), "field_accuracy_by_field": fields,
-        "positive_field_accuracy": statistics.mean(positive_checks),
+        "positive_field_accuracy": ratio(sum(positive_checks), len(positive_checks)),
+        "false_entity_candidates": sum(
+            case["expected_fields"].get(name) is None and bool(case["grounded_evidence"].get(name))
+            for case in cases for name in ("company", "location")
+        ),
+        "unexpected_booking_offers": sum(
+            event["route"] == "booking_offer" and event["expected_route"] != "booking_offer" for event in events
+        ),
         "routing_accuracy": sum(event["route_ok"] and case["guard"] == case["expected_guard"]
                                 for case in cases for event in case["events"]) / len(events),
         "duplicate_accuracy": ratio(sum(all(event["identity_ok"] and
@@ -190,26 +197,36 @@ def report(result):
                   "Field accuracy by field. " + ", ".join(
                       f"{name.replace('_', ' ')} {display(value)}"
                       for name, value in data["field_accuracy_by_field"].items()
-                  ) + ".", "", "Model attempts. " + ", ".join(
+                  ) + ".", "",
+                  f'False company or location candidates before contextual checks: {data["false_entity_candidates"]}. '
+                  f'Unexpected booking offers: {data["unexpected_booking_offers"]}.', "",
+                  "Model attempts. " + ", ".join(
                       f"{status} {count}" for status, count in sorted(data["model_attempt_statuses"].items())
-                  ) + ".", "", "| Case | Score expected / actual | Route mismatches | Field mismatches |",
-                  "| --- | --- | --- | --- |"]
+                  ) + ".", ""]
+        mismatches = []
         for case in report_data["cases"]:
             bad_routes = [
                 f'{event["event_id"]} {event["expected_route"]} / {event["route"]} '
                 f'({event["expected_delivered"]} / {event["delivered"]} sent)'
                 for event in case["events"] if not event["route_ok"]
             ]
+            if case["guard"] != case["expected_guard"]:
+                bad_routes.append(f'guard {case["expected_guard"]} / {case["guard"]}')
             if case["score"] != case["expected_score"] or bad_routes or case["field_mismatches"]:
-                lines.append(f'| {case["id"]} | {case["expected_score"]} / {case["score"]} | '
-                             f'{", ".join(bad_routes) or "None"} | '
-                             f'{", ".join(case["field_mismatches"]) or "None"} |')
+                mismatches.append(f'| {case["id"]} | {case["expected_score"]} / {case["score"]} | '
+                                  f'{", ".join(bad_routes) or "None"} | {", ".join(case["field_mismatches"]) or "None"} |')
+        if mismatches:
+            lines += ["| Case | Score expected / actual | Route mismatches | Field mismatches |",
+                      "| --- | --- | --- | --- |", *mismatches]
+        else:
+            lines.append("No score, routing, or field mismatches on this set.")
         lines.append("")
     return "\n".join(lines)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Compare two qualification prompts on real inference")
+    parser.add_argument("--dataset", type=Path, default=DATASET)
     parser.add_argument("--out", type=Path, default=Path("artifacts/eval"))
     parser.add_argument("--input-usd-per-million", type=float)
     parser.add_argument("--output-usd-per-million", type=float)
@@ -224,14 +241,20 @@ def main():
         value is not None and math.isfinite(value) and value >= 0 for value in pricing
     ):
         parser.error("provide two finite, nonnegative token prices")
-    dataset_bytes = DATASET.read_bytes()
-    dataset = json.loads(dataset_bytes)
+    try:
+        dataset_bytes = args.dataset.read_bytes()
+        dataset = json.loads(dataset_bytes)
+    except (OSError, json.JSONDecodeError) as error:
+        parser.error(f"could not read dataset: {error}")
+    if not isinstance(dataset, list) or not dataset:
+        parser.error("the dataset must be a nonempty JSON list of cases")
     result = {
         "model": Agent().model,
         "backend": "llama.cpp" if local else "HTTP",
         "machine": f"{platform.system()} {platform.machine()}",
         "python": platform.python_version(),
         "run_at": datetime.now(UTC).isoformat(),
+        "dataset": args.dataset.name,
         "dataset_sha256": hashlib.sha256(dataset_bytes).hexdigest(),
         "cases": len(dataset),
         "events": sum(len(case["events"]) for case in dataset),

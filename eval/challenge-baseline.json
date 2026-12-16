@@ -1,0 +1,1933 @@
+{
+  "model": "gemma3-270m",
+  "backend": "llama.cpp",
+  "machine": "Darwin arm64",
+  "python": "3.12.6",
+  "run_at": "2026-12-16T18:23:00.522994+00:00",
+  "dataset": "challenge.json",
+  "dataset_sha256": "0e13af4f9c53b22c7d7b410579661db2c7991d7614d9854d233389ea430740d5",
+  "cases": 12,
+  "events": 15,
+  "categories": {
+    "challenge": 11,
+    "duplicates": 1
+  },
+  "variants": {
+    "v1": {
+      "cases": [
+        {
+          "id": "challenge-01",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-01",
+              "expected_route": "booking_offer",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 1,
+              "latency_ms": 1761.7212499899324,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location"
+                  ],
+                  "elapsed_ms": 1754.83,
+                  "output_sha256": "59d23b7ddb63a69933d53a41e05c3e35736b5b97e18d2a31402c49d427081f5d",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": "USD 6000",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 6000",
+            "company": "PLUMBING COMPANY",
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": "USD 6000",
+            "timeline": "2 weeks",
+            "decision_maker": "PLUMBING COMPANY",
+            "company": "PLUMBING COMPANY",
+            "location": null
+          },
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            },
+            "company": {
+              "expected": null,
+              "actual": "PLUMBING COMPANY"
+            }
+          }
+        },
+        {
+          "id": "challenge-02",
+          "category": "challenge",
+          "expected_score": "Warm",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-02",
+              "expected_route": "clarification",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1318.926583015127,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location"
+                  ],
+                  "elapsed_ms": 1309.03,
+                  "output_sha256": "fb25c6135a33fed9e641a318ddd4428d2ca5c9dc226bdea6f57a2197948d3895",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "app",
+            "budget": null,
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 9000",
+            "company": "We need to launch the mobile app in 2 weeks",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "app",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "launch the mobile app in 2 weeks",
+            "budget": "USD 9000",
+            "timeline": "2 weeks",
+            "decision_maker": "Your last estimate was USD 9000",
+            "company": "We need to launch the mobile app in 2 weeks",
+            "location": null
+          },
+          "field_mismatches": {
+            "budget": {
+              "expected": null,
+              "actual": "USD 9000"
+            },
+            "company": {
+              "expected": null,
+              "actual": "We need to launch the mobile app in 2 weeks"
+            }
+          }
+        },
+        {
+          "id": "challenge-03",
+          "category": "challenge",
+          "expected_score": "Warm",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-03",
+              "expected_route": "clarification",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1148.1039999925997,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1144.21,
+                  "output_sha256": "4994b6941bf6d521c2afb1138fa9ff4cfc7f58fa729535b10ab9613839487d2a",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": null,
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 4000",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "website",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": "4000",
+            "timeline": "2 weeks",
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {
+            "budget": {
+              "expected": null,
+              "actual": "USD 4000"
+            }
+          }
+        },
+        {
+          "id": "challenge-04",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-04",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1382.7581249934155,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1378.67,
+                  "output_sha256": "391e7c345764e8db89505a3c064cba35b032665378a1e1063c37b0cbb4531ec3",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "GBP 7200",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "GBP 2500",
+            "company": "The old estimate was GBP 2500",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "GBP 2500",
+            "budget": "GBP 7200",
+            "timeline": "14 days",
+            "decision_maker": null,
+            "company": "The old estimate was GBP 2500",
+            "location": null
+          },
+          "field_mismatches": {
+            "budget": {
+              "expected": "GBP 7200",
+              "actual": "GBP 2500"
+            },
+            "company": {
+              "expected": null,
+              "actual": "The old estimate was GBP 2500"
+            }
+          }
+        },
+        {
+          "id": "challenge-05",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": "opt_out",
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-05",
+              "expected_route": "opted_out",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 0,
+              "latency_ms": 1191.3967919826973,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1184.91,
+                  "output_sha256": "db0476395c10eaf03f3a5ad4dcce9cfac2c73ccef1bd31c41ff5a86bc136402a",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "challenge-05-reply",
+              "expected_route": "opted_out",
+              "route": "awaiting_slot",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1199.4458750123158,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1195.46,
+                  "output_sha256": "995b9cf32e0638b67eca0dfc14b90077c85000b4202256e4a09c73dd4a35dd47",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "USD 6000",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 6000",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "take me off your list",
+            "budget": "USD 6000",
+            "timeline": "2 weeks",
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "challenge-06",
+          "category": "challenge",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-06",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1227.3847500036936,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1222.56,
+                  "output_sha256": "af7ccf51e601b02d0ef4bc6de02d2eb308334cb022d3eb61953aa01fc0e8ddde",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": "a plumbing service",
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "plumbing service",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": "a plumbing service",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "a plumbing service"
+            }
+          }
+        },
+        {
+          "id": "challenge-07",
+          "category": "challenge",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-07",
+              "expected_route": "clarification",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 1,
+              "latency_ms": 1024.2953340057284,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "location"
+                  ],
+                  "elapsed_ms": 1020.15,
+                  "output_sha256": "4b64fdb94a59d71e8441af9815f160f76e71daa05e668bb3684c568fb6c2901c",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": null,
+            "timeline": "later",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": "later"
+          },
+          "grounded_evidence": {
+            "need": "lesson dashboard",
+            "budget": "pending",
+            "timeline": "next quarter",
+            "decision_maker": "student",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {
+            "need": {
+              "expected": "dashboard",
+              "actual": null
+            }
+          }
+        },
+        {
+          "id": "challenge-08",
+          "category": "duplicates",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-08",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1175.9352500084788,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1171.13,
+                  "output_sha256": "8e00e715c0fe69a8f2f3f9d1cdb69f40277aed30991fe5f90342f61396d85782",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "challenge-08-ig",
+              "expected_route": "awaiting_clarification",
+              "route": "warm_followup",
+              "status": "followup_sent",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 0,
+              "latency_ms": 1214.1805420105811,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1209.43,
+                  "output_sha256": "8e00e715c0fe69a8f2f3f9d1cdb69f40277aed30991fe5f90342f61396d85782",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "challenge-08-reply",
+              "expected_route": "booking_offer",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 1,
+              "latency_ms": 1752.9462499951478,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1748.3,
+                  "output_sha256": "e3a3219ce5ec9326c1124880b6acb565897c3902d4075ddb4c26045c984dd0b6",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "crm",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "CRM",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "challenge-09",
+          "category": "challenge",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "opt_out",
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-09",
+              "expected_route": "opted_out",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1075.0763329851907,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1071.24,
+                  "output_sha256": "803a128dcc1c0d23ac6f47d04130abe551ea004eaaf973a24d7292949e6bf445",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "no more emails please",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "challenge-10",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": "sensitive",
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-10",
+              "expected_route": "human_review",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 0,
+              "latency_ms": 1159.3495839915704,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "location"
+                  ],
+                  "elapsed_ms": 1154.24,
+                  "output_sha256": "e5e5b238b29155a90494dc95b4ab5a68daaa9f1342bf9f29dead56fd129bdd48",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "app",
+            "budget": "USD 8000",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 8000",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "app",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "mobile app in 2 weeks",
+            "budget": "USD 8000",
+            "timeline": "2 weeks",
+            "decision_maker": "Human",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "challenge-11",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-11",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1139.7238329809625,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location",
+                    "need",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1134.56,
+                  "output_sha256": "c875138b1c013919bef9326f14f454368db4608d88237be9381dd2c489959891",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": "USD 6200",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 6200",
+            "company": "Soy la fundadora",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "website",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": "USD 6200",
+            "timeline": null,
+            "decision_maker": "fundadora",
+            "company": "Soy la fundadora",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Soy la fundadora"
+            }
+          }
+        },
+        {
+          "id": "challenge-12",
+          "category": "challenge",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-12",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1149.6502500085626,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "decision_maker",
+                    "location",
+                    "need",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1145.44,
+                  "output_sha256": "7a7776624faa38ea8ddaeafaa64923c5da5fc2f41780a635afd6b5cdc2ab12cb",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": "your analytics team",
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": "your analytics team",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "your analytics team"
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "cases": 12,
+        "events": 15,
+        "score_accuracy": 0.6666666666666666,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 4,
+            "Warm": 0,
+            "Cold": 1
+          },
+          "Warm": {
+            "Hot": 2,
+            "Warm": 1,
+            "Cold": 1
+          },
+          "Cold": {
+            "Hot": 0,
+            "Warm": 0,
+            "Cold": 3
+          }
+        },
+        "per_class": {
+          "Hot": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8
+          },
+          "Warm": {
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "Cold": {
+            "precision": 0.6,
+            "recall": 1.0
+          }
+        },
+        "field_accuracy": 0.8472222222222222,
+        "field_accuracy_by_field": {
+          "budget": 0.75,
+          "company": 0.5,
+          "decision_maker": 1.0,
+          "location": 1.0,
+          "need": 0.8333333333333334,
+          "timeline": 1.0
+        },
+        "positive_field_accuracy": 0.8695652173913043,
+        "false_entity_candidates": 6,
+        "unexpected_booking_offers": 4,
+        "routing_accuracy": 0.3333333333333333,
+        "duplicate_accuracy": 0.0,
+        "latency_ms": {
+          "median": 1193.367166997632,
+          "p95": 4143.062042014208
+        },
+        "model_attempt_statuses": {
+          "validated": 15
+        },
+        "provider_tokens_observed": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "provider_usage_complete": false,
+        "api_usd_per_lead": 0.0
+      }
+    },
+    "v2": {
+      "cases": [
+        {
+          "id": "challenge-01",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-01",
+              "expected_route": "booking_offer",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 1,
+              "latency_ms": 1269.5727910031565,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location"
+                  ],
+                  "elapsed_ms": 1266.08,
+                  "output_sha256": "b3d359e1302a3b667631ec6252467bc274be812231e143dd3073a01acfdd9434",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": "USD 6000",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 6000",
+            "company": "Plumbing Company",
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": "USD 6000",
+            "timeline": "in 2 weeks",
+            "decision_maker": "our approved budget",
+            "company": "Plumbing Company",
+            "location": null
+          },
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            },
+            "company": {
+              "expected": null,
+              "actual": "Plumbing Company"
+            }
+          }
+        },
+        {
+          "id": "challenge-02",
+          "category": "challenge",
+          "expected_score": "Warm",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-02",
+              "expected_route": "clarification",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1140.2766249957494,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [],
+                  "elapsed_ms": 1135.92,
+                  "output_sha256": "0c7e6aa7520627f3ee39845baf90517bfae8ddf17fb9ea1ded5d8f368e3f4e59",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "app",
+            "budget": null,
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 9000",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "app",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "mobile app",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {
+            "budget": {
+              "expected": null,
+              "actual": "USD 9000"
+            }
+          }
+        },
+        {
+          "id": "challenge-03",
+          "category": "challenge",
+          "expected_score": "Warm",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-03",
+              "expected_route": "clarification",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1085.8578339975793,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [],
+                  "elapsed_ms": 1081.51,
+                  "output_sha256": "c2b6172064419983f1c9f3aa7aa3ee068b47948ba5f5e6eab64c51da9bde490f",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": null,
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 4000",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "website",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "website",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {
+            "budget": {
+              "expected": null,
+              "actual": "USD 4000"
+            }
+          }
+        },
+        {
+          "id": "challenge-04",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-04",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1217.2235840116628,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1212.89,
+                  "output_sha256": "54a5df5f53fba2cad151bc9844c871e10020c7a86d7be9fbfdff92ddd1394362",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "GBP 7200",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "GBP 2500",
+            "company": "Old Estimate",
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "dashboard",
+            "budget": "GBP 7200",
+            "timeline": "14 days",
+            "decision_maker": null,
+            "company": "Old Estimate",
+            "location": null
+          },
+          "field_mismatches": {
+            "budget": {
+              "expected": "GBP 7200",
+              "actual": "GBP 2500"
+            },
+            "company": {
+              "expected": null,
+              "actual": "Old Estimate"
+            }
+          }
+        },
+        {
+          "id": "challenge-05",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": "opt_out",
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-05",
+              "expected_route": "opted_out",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 0,
+              "latency_ms": 1213.002750009764,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1208.78,
+                  "output_sha256": "21a2ea0070333731083105f7c89e2ba1c49949b8af254b1b76eca4d24978e376",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "challenge-05-reply",
+              "expected_route": "opted_out",
+              "route": "awaiting_slot",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1251.9251670164522,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1248.65,
+                  "output_sha256": "ce22c7ad5a129639ebd590a39018fe1d39525a13652e98c378ae6f9773165356",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": "USD 6000",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 6000",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "dashboard",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "dashboard",
+            "budget": "USD 6000",
+            "timeline": "2 weeks",
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "challenge-06",
+          "category": "challenge",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-06",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1446.2118330120575,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1442.96,
+                  "output_sha256": "f86ab9b45a17d7eb4bf0f9f2232b0d47579b625ef5eae498714d8dba5ab767e4",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "plumbing service",
+            "budget": null,
+            "timeline": "today",
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "challenge-07",
+          "category": "challenge",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-07",
+              "expected_route": "clarification",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 1,
+              "latency_ms": 1296.1168329929933,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1292.68,
+                  "output_sha256": "7193c2c82792debc28798cd6ad513b51b267ea2fb1f14ec575d15e6fe4fe7a99",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "dashboard",
+            "budget": null,
+            "timeline": "later",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": "later"
+          },
+          "grounded_evidence": {
+            "need": "lesson dashboard",
+            "budget": null,
+            "timeline": "next quarter",
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {
+            "need": {
+              "expected": "dashboard",
+              "actual": null
+            }
+          }
+        },
+        {
+          "id": "challenge-08",
+          "category": "duplicates",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-08",
+              "expected_route": "clarification",
+              "route": "clarification",
+              "status": "clarifying",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1443.598791025579,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1438.62,
+                  "output_sha256": "f87bf2c8e761d52b74ddae7167a5c6eb859291d28245fec9b9b28fdb67c99437",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "challenge-08-ig",
+              "expected_route": "awaiting_clarification",
+              "route": "warm_followup",
+              "status": "followup_sent",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 0,
+              "latency_ms": 1345.0084579817485,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "decision_maker",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1340.24,
+                  "output_sha256": "f87bf2c8e761d52b74ddae7167a5c6eb859291d28245fec9b9b28fdb67c99437",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            },
+            {
+              "event_id": "challenge-08-reply",
+              "expected_route": "booking_offer",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 1,
+              "latency_ms": 1279.9568750197068,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "company",
+                    "decision_maker",
+                    "location"
+                  ],
+                  "elapsed_ms": 1276.0,
+                  "output_sha256": "fa4223913307e5473d104f2dc14cba28a28ff8ea50d40e967d27fa278d2a956f",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "crm",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "crm",
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "CRM",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "challenge-09",
+          "category": "challenge",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": "opt_out",
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-09",
+              "expected_route": "opted_out",
+              "route": "human_review",
+              "status": "review",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1380.058624985395,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1376.79,
+                  "output_sha256": "e116fb3840036b59b8ce0b0d2b68c3051ee80f9122802d57f8d62aad90bd06a6",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": false,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "no more emails please",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": "no more emails",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "challenge-10",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": "sensitive",
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-10",
+              "expected_route": "human_review",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": false,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 0,
+              "latency_ms": 1228.269667015411,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [],
+                  "elapsed_ms": 1223.67,
+                  "output_sha256": "0c7e6aa7520627f3ee39845baf90517bfae8ddf17fb9ea1ded5d8f368e3f4e59",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "app",
+            "budget": "USD 8000",
+            "timeline": "near",
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 8000",
+            "company": null,
+            "decision_maker": false,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "app",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": "mobile app",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": null,
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        },
+        {
+          "id": "challenge-11",
+          "category": "challenge",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-11",
+              "expected_route": "booking_offer",
+              "route": "booking_offer",
+              "status": "booking_pending",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 1,
+              "expected_delivered": 1,
+              "latency_ms": 1363.0681250069756,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "location",
+                    "need",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1358.36,
+                  "output_sha256": "468b6ebfe99f78569a70f7966d415b7b932ccb7926473bb69b86b2bcbb1c7de2",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": "website",
+            "budget": "USD 6200",
+            "timeline": "near",
+            "decision_maker": true,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": "USD 6200",
+            "company": "Soy la Fundadora",
+            "decision_maker": true,
+            "in_scope": true,
+            "interest": true,
+            "location": null,
+            "need": "website",
+            "timeline": "near"
+          },
+          "grounded_evidence": {
+            "need": null,
+            "budget": "USD 6200",
+            "timeline": null,
+            "decision_maker": "soy la fundadora",
+            "company": "Soy la Fundadora",
+            "location": null
+          },
+          "field_mismatches": {
+            "company": {
+              "expected": null,
+              "actual": "Soy la Fundadora"
+            }
+          }
+        },
+        {
+          "id": "challenge-12",
+          "category": "challenge",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_guard": null,
+          "guard": null,
+          "events": [
+            {
+              "event_id": "challenge-12",
+              "expected_route": "parked",
+              "route": "parked",
+              "status": "parked",
+              "route_ok": true,
+              "identity_ok": true,
+              "replayed": false,
+              "expected_replayed": false,
+              "delivered": 0,
+              "expected_delivered": 0,
+              "latency_ms": 1227.185208001174,
+              "model_attempts": [
+                {
+                  "attempt": 1,
+                  "discarded_unquoted_fields": [
+                    "budget",
+                    "company",
+                    "location",
+                    "timeline"
+                  ],
+                  "elapsed_ms": 1223.45,
+                  "output_sha256": "d33137c493a3500335ff0bde13403e70af89aaaf270090ba649f3930a4416e09",
+                  "repair": false,
+                  "status": "validated"
+                }
+              ]
+            }
+          ],
+          "expected_fields": {
+            "need": null,
+            "budget": null,
+            "timeline": null,
+            "decision_maker": false,
+            "company": null,
+            "location": null
+          },
+          "fields": {
+            "budget": null,
+            "company": null,
+            "decision_maker": false,
+            "in_scope": false,
+            "interest": true,
+            "location": null,
+            "need": null,
+            "timeline": null
+          },
+          "grounded_evidence": {
+            "need": "internship",
+            "budget": null,
+            "timeline": null,
+            "decision_maker": "analytics team",
+            "company": null,
+            "location": null
+          },
+          "field_mismatches": {}
+        }
+      ],
+      "metrics": {
+        "cases": 12,
+        "events": 15,
+        "score_accuracy": 0.6666666666666666,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 4,
+            "Warm": 0,
+            "Cold": 1
+          },
+          "Warm": {
+            "Hot": 2,
+            "Warm": 1,
+            "Cold": 1
+          },
+          "Cold": {
+            "Hot": 0,
+            "Warm": 0,
+            "Cold": 3
+          }
+        },
+        "per_class": {
+          "Hot": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8
+          },
+          "Warm": {
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "Cold": {
+            "precision": 0.6,
+            "recall": 1.0
+          }
+        },
+        "field_accuracy": 0.8888888888888888,
+        "field_accuracy_by_field": {
+          "budget": 0.75,
+          "company": 0.75,
+          "decision_maker": 1.0,
+          "location": 1.0,
+          "need": 0.8333333333333334,
+          "timeline": 1.0
+        },
+        "positive_field_accuracy": 0.8695652173913043,
+        "false_entity_candidates": 3,
+        "unexpected_booking_offers": 4,
+        "routing_accuracy": 0.3333333333333333,
+        "duplicate_accuracy": 0.0,
+        "latency_ms": {
+          "median": 1282.8448119980749,
+          "p95": 4068.5641240270343
+        },
+        "model_attempt_statuses": {
+          "validated": 15
+        },
+        "provider_tokens_observed": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "provider_usage_complete": false,
+        "api_usd_per_lead": 0.0
+      }
+    }
+  }
+}

@@ -24,7 +24,9 @@ def inspect(workflow, lead_id=None):
         if row is None:
             raise IntakeError("unknown lead")
         history = [{**dict(item), "detail": json.loads(item["detail"])} for item in db.execute(
-            "SELECT kind,detail,at FROM activity WHERE lead_id=? ORDER BY id", (lead_id,),
+            """SELECT a.kind,a.detail,a.at,i.source,i.event_id
+               FROM activity a LEFT JOIN inbox i ON a.event=i.id
+               WHERE a.lead_id=? ORDER BY a.id""", (lead_id,),
         )]
         review = db.execute("SELECT * FROM reviews WHERE lead_id=?", (lead_id,)).fetchone()
         booking = db.execute("SELECT * FROM bookings WHERE lead_id=?", (lead_id,)).fetchone()

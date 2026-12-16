@@ -57,19 +57,20 @@ Open `artifacts/dashboard.html` to view lead totals and a searchable review queu
 
 ```sh
 python3 -m eval.run --out artifacts/eval
+python3 -m eval.run --dataset eval/challenge.json --out artifacts/challenge
 ```
 
-The harness runs both prompt variants against fresh SQLite databases. It produces a Markdown report and JSON with per-case predictions, matches, actions, model attempts, and timings.
+The harness runs both prompt variants against fresh SQLite databases. It produces a Markdown report and JSON with per-case predictions, matches, actions, model attempts, and timings. The separate challenge set covers past estimates, requests for a person, opt-outs, and cross-channel repetitions.
 
 ## Design and assumptions
 
 - Python owns scoring, state transitions, and approved messages so these decisions can be tested without model calls. The model proposes bounded evidence. SQLite provides transactions and unique constraints without a cloud account.
 - Replay files simulate trusted channel adapters. A normalized email, international phone, or Instagram sender ID can link events. Cross-channel deduplication requires shared evidence. Conflicting identities go to review without merging either record.
-- Hot requires at least 75 points with service fit, stated budget, and a near-term deadline. Those three signals reach the threshold even when the approver is unclear, which preserves Hot recall when someone enquires on behalf of a decision maker. Confidence below 0.70 goes to human review. The threshold keeps permission to send separate from the sales score. See the [scoring rubric](docs/scoring.md).
+- Hot requires at least 75 points with service fit, committed budget, and a near-term deadline. Read the requested service independently of the buyer's industry. Require an affirmative budget statement so historical estimates and price questions cannot promote a lead. Those three signals reach the threshold even when the approver is unclear. Confidence below 0.70 goes to human review and keeps permission to send separate from the sales score. See the [scoring rubric](docs/scoring.md).
 - Local delivery uses an outbox and a SQLite sink so the walkthrough works without channel credentials. A Hot lead receives two UTC slots, selects `SLOT 1` or `SLOT 2`, and gets a logged confirmation if the slot is still free. Use [Google Meet setup](docs/google-meet.md) for an actual calendar reservation and link.
-- Three automated messages per lead allow a clarification, booking offer, and confirmation while limiting repeated outreach. A single turn of up to two questions limits friction. After a reply, accumulated evidence is rescored. An expiry sweep after 48 hours gives a prospect time to answer and prevents an unanswered lead from staying in clarification indefinitely. A later enquiry can reopen it.
-- Model retry and repair are bounded to three attempts. The worker retries transient SQLite failures three times and persists unresolved intake in a local recovery directory. The delivery worker retries simulated failures three times, then opens a human review. The operator runs `recover` and `expire` from a scheduler in a deployed setup.
-- Use synthetic data. Contact details stay in the CRM. Audit history includes a bounded input excerpt, structured validated model output, input and output fingerprints, model and prompt versions, decision, and delivery. Excerpts mask known identifiers and common contact formats. Sensitive, injection, and opt-out text is withheld. Production use requires trusted ingress, reviewed redaction, access controls, and retention.
+- Three automated messages per lead allow a clarification, booking offer, and confirmation while limiting repeated outreach. A single turn of up to two questions limits friction. New evidence triggers rescoring. A repeat with no new evidence leaves the original clarification and expiry in place. The 48-hour expiry sweep parks unanswered leads, and a later enquiry can reopen them.
+- Model retry and repair are bounded to three attempts. The worker retries transient SQLite failures three times and persists unresolved intake in a local recovery directory. The next ingest restores queued events in arrival order before dispatch, so deferred opt-outs take effect before any pending message leaves the outbox. The delivery worker retries simulated failures three times, then opens a human review. The operator can also run `recover` and `expire` on demand or from a scheduler.
+- Use synthetic data. Contact details stay in the CRM. Audit history correlates each input, model attempt, decision, and delivery by source and event ID. Excerpts mask known identifiers and common contact formats. Sensitive, injection, and opt-out text is withheld. A known opt-out also skips inference on later enquiries. Production use requires trusted ingress, reviewed redaction, access controls, and retention.
 - English, Spanish, and Hinglish examples exercise extraction and routing. Follow-up templates remain in English. The dashboard and multilingual fixtures run without a paid service.
 
 ## Deliverables

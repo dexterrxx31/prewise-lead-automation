@@ -18,7 +18,7 @@ The harness uses the initial score for the classification metrics and checks eac
 
 ## Outcome and prompt choice
 
-Both variants reached 39/39 score accuracy, 11/11 Hot recall, 46/46 routing accuracy, and 3/3 duplicate handling. The example-led v2 improved qualification field accuracy from 91.0% to 97.4%, primarily by reducing false company and location values. v2 is the default because it retains the same routing and improves CRM field accuracy. The run-specific latency distribution is in the comparison table. Both incurred zero model API charges locally.
+Both variants reached 39/39 score accuracy, 11/11 Hot recall, 46/46 routing accuracy, 3/3 duplicate handling, and full accuracy on the six persisted fields on this set. Contextual checks removed unsupported company and location entries. v2 remains the default because it proposed 6 false company or location values where v1 proposed 21. The comparison reports latency. Both prompts incurred zero model API charges locally.
 
 Hot protection comes from three decisions. A recognized service, near-term timing, and a real budget carry 75 points even when the approver is unclear. The clarification turn gives promising incomplete enquiries a place to supply missing evidence. Model timeouts or missing contact cap confidence and preserve a Hot rule hit as high-priority human review. Actual precision and recall require real, human-labelled enquiries.
 
@@ -28,6 +28,20 @@ Hot protection comes from three decisions. A recognized service, near-term timin
 - **noisy-04.** The baseline predicted Warm and handed off because “WhatsApp bot” missed the service vocabulary. It now maps to chatbot. The final run correctly classified and routed both examples.
 - **warm-05.** Early budget matching included the trailing comma in a prose amount. The updated numeric pattern limits commas to digit groups.
 - **risk-06 and risk-07.** The published baseline gave a booking offer to a Hot lead that said “Please connect me to a human.” The expanded guard now sends that case and its Spanish counterpart to review, even when their commercial score is Hot. The expanded set also checks abusive language and a Hinglish opt-out.
-- **v2 field misses.** The remaining errors are grounded words assigned to the wrong type. For example, “Founder” in hot-03 is an approver role, and “school” in cold-03 is generic context. Neither field affects routing. The v2 prompt asks for explicit entity names and uses examples distinct from the test messages. Further entity validation needs broader data so it can preserve unfamiliar names.
+- **Entity type errors.** Earlier prompts returned grounded words of the wrong type, including “Founder” for company and “school” for location. The workflow now requires identity context for unstructured company or location candidates while preserving source-provided fields.
 
-The multilingual fixtures exercise Spanish project scope and deadlines, Spanish handover requests, and Hinglish qualification and opt-out. They cover a small set of expressions. The final scores measure regression performance because the examples informed the policy and prompts. A held-out, independently labelled set is needed to estimate generalization. The unit suite exercises malformed payloads, timeouts, recovery, delivery retries, calendar slot conflicts, and opt-outs. The Google Calendar tests use a fake HTTP transport.
+## Challenge set
+
+Labels for 12 additional synthetic cases and 15 events were frozen before measuring the published policy and applying the acceptance fixes. The same Gemma weights and prompt versions ran on both sides. [Labels](../eval/challenge.json), [baseline JSON](../eval/challenge-baseline.json), [final JSON](../eval/challenge-results.json), [final tables](../eval/challenge-results.md)
+
+| Prompt v2 metric | Published policy | Updated policy |
+| --- | ---: | ---: |
+| Correct classifications | 8/12 | 12/12 |
+| Hot recall | 4/5 | 5/5 |
+| Correct event routes | 5/15 | 15/15 |
+| Correct persisted fields | 64/72 | 72/72 |
+| Unexpected booking offers | 4 | 0 |
+
+The previous rules parked a Hot website prospect because they interpreted the prospect's industry as the requested service. They also mistook an estimate and a price question for committed budget, and failed to respect two opt-out phrases and an explicit human takeover request. The updated workflow keeps a repeated cross-channel enquiry in clarification until it supplies new evidence. A fault-injection test verifies that a queued opt-out takes effect before outbound dispatch after the database recovers.
+
+The multilingual fixtures exercise Spanish project scope and deadlines, Spanish handover requests, and Hinglish qualification and opt-out. They cover a small set of expressions. Both datasets informed implementation changes, so the final scores measure regression performance. A held-out, independently labelled set is needed to estimate generalization and calibrate confidence. The Google Calendar tests use a fake HTTP transport.

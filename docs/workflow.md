@@ -37,6 +37,7 @@ flowchart TD
     R -->|Sensitive, injection, conflict, or low confidence| REVIEW["Open or update sales review"]
     R -->|Clear Cold lead| PARK["Park lead"]
     R -->|Warm with missing essentials| ASK["Queue clarification"]
+    R -->|No new evidence during clarification| WAIT["Keep the current clarification open"]
     R -->|Warm ready for follow-up| FOLLOW["Queue approved follow-up"]
     R -->|Hot| AVAIL{"Two available UTC slots?"}
     AVAIL -->|Yes| OFFER["Queue slot offer"]
@@ -58,7 +59,7 @@ flowchart TD
     I -. SQLite write failure .-> DISK["Retain event in local recovery queue"]
     CRM -. SQLite write failure .-> DISK
     D -. SQLite write failure .-> DISK
-    DISK -->|recover| I
+    DISK -->|Next ingest or recover| I
 ```
 
 Normal intake goes through `new -> qualifying -> scored` before routing. The state machine in `store.py` defines allowed transitions, including opting out from any state. Guarded inputs still receive a CRM and audit record. Slot replies reuse the existing qualifying evidence.
@@ -66,7 +67,7 @@ Normal intake goes through `new -> qualifying -> scored` before routing. The sta
 | Route | Behavior |
 | --- | --- |
 | Hot | Offer two UTC slots using simulated inventory or Google Calendar availability. Resolve `SLOT 1` or `SLOT 2` against the latest sent offer. In live mode, recheck the selected slot and wait for a provider-returned Meet URL before queuing confirmation. The workflow hands expired slots, occupied slots, and calendar failures to sales. |
-| Warm | Ask up to two missing-detail questions in one message or send a service-specific follow-up. A timely reply can add evidence and trigger rescoring. The `expire` command parks unanswered clarifications after 48 hours. |
+| Warm | Ask up to two missing-detail questions in one message or send a service-specific follow-up. A timely reply with new evidence triggers rescoring. A repeat leaves the original clarification and expiry in place. The `expire` command parks unanswered clarifications after 48 hours. |
 | Cold | Park clear out-of-scope enquiries. Low-confidence leads go to review before the normal score-based route. |
 | Human review | Suppress pending sends and assign `sales_queue` if the lead has no owner. The `accept` command records the reviewer and acceptance timestamp. |
 | Opt-out | Suppress pending sends and retain the opt-out state on the lead. Where identifiers point to conflicting records, suppress each matched lead. |
@@ -77,8 +78,8 @@ Automation requires confidence of at least 0.70 and is capped at three pending o
 
 - **Replay and identity.** The inbox key is `(source, event_id)`. A digest distinguishes an identical replay from a conflicting reuse of the key. Contact identity uses exact normalized email, international phone, or Instagram sender ID. One matched lead is reused. Multiple matches trigger review without merging existing records.
 - **Transaction boundaries.** Capture commits the inbox entry before inference. Qualification commits CRM changes, audit, the result, and any outbox action together. Delivery records are keyed by action ID, and simulated delivery and its state update commit together. A file lock serializes writers using the same database on one machine.
-- **Recovery.** Inference retries eligible failures up to three total attempts. An exhausted model call records an error and reduces score confidence. SQLite writes retry up to three times on the paths wrapped by `retry_write`. If database processing still fails and the filesystem is writable, `ingest` can spool the normalized event for `recover`, which replays capture and drains pending work. Each failed delivery attempt is logged. The third failure opens review.
-- **Audit and data.** The inbox clears its input body after processing. Pending events and recovery files can contain the synthetic message and contact data. Email and international phone are masked before inference. The audit keeps a bounded redacted excerpt and structured output separately from fingerprints, validation outcomes, versions, decisions, and delivery events. It withholds content for guarded cases and marks unsupported model quotes as ungrounded.
+- **Recovery.** Inference and transient CRM writes retry up to three total attempts. An exhausted model call records an error and reduces score confidence. If SQLite processing still fails and the filesystem is writable, the worker spools the normalized event. Both `ingest` and `recover` restore the spool before processing and dispatch, so a deferred opt-out can suppress queued actions. The first accepted body wins a conflicting event ID, and the conflict is logged as a recovery error. The third delivery failure opens review.
+- **Audit and data.** The inbox clears the input body after processing. Pending events and recovery files can contain the synthetic message and contact data. Email and international phone are masked before inference. The audit keeps a bounded redacted excerpt and structured output alongside fingerprints, validation outcomes, versions, decisions, and delivery events. The CLI correlates those entries by source and event ID. Known opt-outs skip inference, and the audit withholds guarded content.
 - **Calendar recovery.** The default books simulated slots. The optional provider checks actual availability and uses a deterministic event ID so a CRM retry can reconcile an existing Google Calendar event. A provider failure or an unconfirmed conference link creates a sales review. See [Google Meet setup](google-meet.md).
 - **Deployment boundaries.** The outbox records delivery locally. Actual messaging needs verified sender metadata and provider-side delivery idempotency. Exact contact matching requires a shared identifier, and the file lock is scoped to one host.
 

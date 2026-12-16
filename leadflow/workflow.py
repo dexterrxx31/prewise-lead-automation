@@ -44,6 +44,7 @@ class Workflow:
         digest = hashlib.sha256(dump(asdict(event)).encode()).hexdigest()
         with self.store.worker():
             try:
+                self.restore_deferred()
                 event_id, replayed = retry_write(lambda: self.capture(event, digest))
                 self.process_pending()
                 self.dispatch()
@@ -61,6 +62,9 @@ class Workflow:
             row = db.execute("SELECT id,digest FROM inbox WHERE source=? AND event_id=?",
                              (event.source, event.event_id)).fetchone()
             if row["digest"] != digest:
+                if recovery:
+                    self.store.error(db, row["id"], recovery, "conflicting_recovery_event", self.clock().isoformat())
+                    return row["id"], True
                 raise IntakeError("event id was already used for a different payload")
             if recovery:
                 self.store.error(db, row["id"], recovery, "retry_from_disk", self.clock().isoformat())
@@ -73,20 +77,31 @@ class Workflow:
             event = Event(**json.loads(row["body"]))
             flag = guard(event)
             selection = re.fullmatch(r"slot\s+([12])[.!]?", event.message, re.I)
-            extraction = self.agent.skipped(flag or "booking_reply") if flag or selection else self.agent.extract(event.model_text())
-            retry_write(lambda: self.apply(row, event, extraction, flag, selection))
+            aliases = event.aliases()
+            with self.store.connect() as db:
+                matches = {
+                    identity["lead_id"]: identity["status"]
+                    for kind, value in aliases.items()
+                    for identity in db.execute(
+                        """SELECT i.lead_id,l.status FROM identities i
+                           JOIN leads l ON i.lead_id=l.id WHERE i.kind=? AND i.value=?""",
+                        (kind, value),
+                    )
+                }
+            skip = flag
+            if not skip:
+                if "opted_out" in matches.values():
+                    skip = "previous_opt_out"
+                elif selection:
+                    skip = "booking_reply"
+            extraction = self.agent.skipped(skip) if skip else self.agent.extract(event.model_text())
+            retry_write(lambda: self.apply(row, event, extraction, flag, selection, aliases, matches))
 
-    def apply(self, row, event, extraction, flag, selection):
+    def apply(self, row, event, extraction, flag, selection, aliases, matches):
         now = self.clock()
         stamp = now.isoformat()
         event_id = row["id"]
         with self.store.connect() as db:
-            aliases = event.aliases()
-            matches = {
-                identity["lead_id"]
-                for kind, value in aliases.items()
-                for identity in db.execute("SELECT lead_id FROM identities WHERE kind=? AND value=?", (kind, value))
-            }
             collision = len(matches) > 1
             previous = None
             if matches and (not collision or flag == "opt_out"):
@@ -106,7 +121,8 @@ class Workflow:
                 db.executemany("INSERT OR IGNORE INTO identities VALUES(?,?,?)",
                                [(kind, value, lead_id) for kind, value in aliases.items()])
             private_evidence = (extraction.fields.get("company"), extraction.fields.get("location"))
-            excerpt = "[withheld for review or opt-out]" if flag else event.audit_text(event.message, *private_evidence)
+            withheld = flag or extraction.source == "previous_opt_out"
+            excerpt = "[withheld for review or opt-out]" if withheld else event.audit_text(event.message, *private_evidence)
             self.store.log(db, lead_id, event_id, "input", {
                 "source": event.source, "sha256": row["digest"], "characters": len(event.message),
                 "contact_fields": sorted(event.contact()),
@@ -131,6 +147,7 @@ class Workflow:
             status = previous["status"] if previous else "new"
             fields = qualify(event, extraction.fields, flag)
             decision = asdict(score(fields, bool(aliases or contact), extraction.ok, bool(flag)))
+            clarification_updated = True
             if previous and (flag or selection or status in {"booking_pending", "booked", "opted_out", "review"}):
                 fields = json.loads(previous["fields"])
                 decision = json.loads(previous["decision"])
@@ -139,12 +156,16 @@ class Workflow:
                 fields = {key: value or prior[key] for key, value in fields.items()}
                 if has(NO_FUNDS, event.message):
                     fields["budget"] = None
+                clarification_updated = any(
+                    fields[key] != prior[key] for key in ("need", "budget", "timeline", "decision_maker")
+                ) or has(NO_FUNDS, event.message)
                 decision = asdict(score(fields, bool(aliases or contact), extraction.ok))
             db.execute("UPDATE leads SET fields=?, decision=? WHERE id=?", (dump(fields), dump(decision), lead_id))
             if collision and flag == "opt_out":
-                for match in matches - {lead_id}:
+                for match in matches.keys() - {lead_id}:
                     self.suppress(db, match, event_id, stamp)
-            route = self.route(db, lead_id, event_id, status, flag, selection, fields, decision, now)
+            route = self.route(db, lead_id, event_id, status, flag, selection, fields, decision, now,
+                               clarification_updated=clarification_updated)
             self.store.log(db, lead_id, event_id, "decision", {
                 "route": route, **decision, "service": fields["need"],
                 "has_budget": bool(fields["budget"]), "timeline": fields["timeline"],
@@ -159,11 +180,13 @@ class Workflow:
             }
             db.execute("UPDATE inbox SET body=NULL,result=? WHERE id=?", (dump(result), event_id))
 
-    def route(self, db, lead, event, status, flag, selection, fields, decision, now):
+    def route(self, db, lead, event, status, flag, selection, fields, decision, now, *, clarification_updated):
         stamp = now.isoformat()
         if status == "opted_out" or flag == "opt_out":
             self.suppress(db, lead, event, stamp)
             return "opted_out"
+        if status == "clarifying" and not clarification_updated and decision["confidence"] >= MIN_CONFIDENCE:
+            return "awaiting_clarification"
         if status == "new" or status in {"parked", "clarifying", "followup_sent"}:
             self.store.transition(db, lead, event, "qualifying", stamp)
             self.store.transition(db, lead, event, "scored", stamp)
@@ -350,18 +373,21 @@ class Workflow:
                     data["route"] = "human_review"
             return data
 
+    def restore_deferred(self):
+        paths = sorted(self.store.spool.glob("*.json"), key=lambda path: (path.stat().st_mtime_ns, path.name))
+        for path in paths:
+            entry = json.loads(path.read_text())
+            event = Event(**entry["event"])
+            retry_write(lambda: self.capture(event, entry["digest"], entry["stage"]))
+            path.unlink()
+        return len(paths)
+
     def recover(self):
-        count = 0
         with self.store.worker():
-            for path in sorted(self.store.spool.glob("*.json")):
-                entry = json.loads(path.read_text())
-                event = Event(**entry["event"])
-                retry_write(lambda: self.capture(event, entry["digest"], entry["stage"]))
-                path.unlink()
-                count += 1
+            restored = self.restore_deferred()
             self.process_pending()
             self.dispatch()
-        return count
+        return restored
 
     def expire(self):
         now = self.clock().isoformat()

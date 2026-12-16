@@ -109,6 +109,8 @@ class Store:
 
         self.spool.mkdir(mode=0o700, parents=True, exist_ok=True)
         target = self.spool / f"{digest}.json"
+        if target.exists():
+            return
         descriptor, temporary = tempfile.mkstemp(dir=self.spool)
         try:
             with os.fdopen(descriptor, "w") as handle:

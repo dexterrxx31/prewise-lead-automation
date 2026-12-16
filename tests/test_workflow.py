@@ -80,6 +80,29 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual((cold["score"]["label"], cold["status"]), ("Cold", "parked"))
         self.assertNotIn("action", cold)
 
+    def test_business_industry_does_not_override_requested_technology_service(self):
+        lead = self.flow.handle("website", website(
+            "industry", "Our plumbing company needs a website in 2 weeks. Budget USD 6000.",
+        ))
+        self.assertEqual((lead["score"]["label"], lead["route"]), ("Hot", "booking_offer"))
+
+    def test_uncommitted_amounts_do_not_trigger_booking(self):
+        for index, message in enumerate((
+            "Need a mobile app in 2 weeks. Your last estimate was USD 9000.",
+            "Need a website in 2 weeks. Would USD 4000 cover the build?",
+        )):
+            with self.subTest(message=message):
+                lead = self.flow.handle("website", website(f"price-{index}", message, f"buyer-{index}@example.test"))
+                self.assertEqual((lead["score"]["label"], lead["route"]), ("Warm", "clarification"))
+                self.assertIsNone(lead["fields"]["budget"])
+                self.assertEqual(lead["fields"]["timeline"], "near")
+
+    def test_allocated_amount_wins_over_old_estimate(self):
+        lead = self.flow.handle("website", website(
+            "amount", "The old estimate was GBP 2500. We have allocated GBP 7200 to launch a dashboard in 14 days.",
+        ))
+        self.assertEqual((lead["fields"]["budget"], lead["route"]), ("GBP 7200", "booking_offer"))
+
     def test_cross_source_join_and_opt_out_persists(self):
         first = self.flow.handle("instagram", instagram("ig", "I need a dashboard. nina@example.test"))
         second = self.flow.handle("website", website("web", WARM, "NINA@example.test"))
@@ -161,6 +184,7 @@ class WorkflowTests(unittest.TestCase):
             "Transfer me to a manager.",
             "Quiero hablar con una persona.",
             "Mujhe insaan se baat karni hai.",
+            "Can a human take over?",
         )):
             with self.subTest(request=request):
                 lead = self.flow.handle("website", website(f"human-{index}", f"{HOT} {request}",
@@ -169,6 +193,35 @@ class WorkflowTests(unittest.TestCase):
                                  ("Hot", "human_review", "sensitive"))
                 self.assertNotIn("action", lead)
         self.assertEqual(self.count("deliveries"), 0)
+
+    def test_common_unsubscribe_phrases_override_hot_signals(self):
+        for index, request in enumerate(("Take me off your list.", "No more emails please.")):
+            with self.subTest(request=request):
+                lead = self.flow.handle("website", website(
+                    f"suppress-{index}", f"{HOT} {request}", f"stop-{index}@example.test",
+                ))
+                self.assertEqual(lead["route"], "opted_out")
+                self.assertNotIn("action", lead)
+        self.assertEqual(self.count("deliveries"), 0)
+
+    def test_entity_quotes_require_context_and_allow_explicit_names(self):
+        def complete(system, user):
+            fields = dict.fromkeys(FIELDS)
+            if "Founder here" in user:
+                fields.update(company="Founder", location="2 weeks")
+            else:
+                fields.update(company="Analytics Partners", location="Pune")
+            return json.dumps(fields), None
+
+        self.flow.agent = Agent(complete=complete)
+        ambiguous = self.flow.handle("website", website("ambiguous", "Founder here. Need a website in 2 weeks."))
+        self.assertIsNone(ambiguous["fields"]["company"])
+        self.assertIsNone(ambiguous["fields"]["location"])
+        explicit = self.flow.handle("website", website(
+            "explicit", "At Analytics Partners in Pune, we need a website.", "other@example.test",
+        ))
+        self.assertEqual((explicit["fields"]["company"], explicit["fields"]["location"]),
+                         ("Analytics Partners", "Pune"))
 
     def test_audit_keeps_readable_evidence_and_masks_contacts(self):
         def complete(system, user):
@@ -224,6 +277,20 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.flow.expire(), 1)
         self.assertEqual(self.flow.expire(), 0)
         self.assertEqual(inspect(self.flow, lead["lead_id"])["status"], "parked")
+        self.assertEqual(self.count("deliveries"), 1)
+
+    def test_repeat_from_other_channel_keeps_clarification_open(self):
+        first = self.flow.handle("website", website("crm-ask", "Need a CRM."))
+        self.now += timedelta(hours=4)
+        repeat = self.flow.handle("instagram", instagram("crm-repeat", "Need a CRM. nina@example.test"))
+        self.assertEqual(repeat["lead_id"], first["lead_id"])
+        self.assertEqual((repeat["route"], repeat["status"]), ("awaiting_clarification", "clarifying"))
+        self.assertNotIn("action", repeat)
+        input_events = [(item["source"], item["event_id"])
+                        for item in inspect(self.flow, first["lead_id"])["history"] if item["kind"] == "input"]
+        self.assertEqual(input_events, [("website", "crm-ask"), ("instagram", "crm-repeat")])
+        self.now += timedelta(hours=45)
+        self.assertEqual(self.flow.expire(), 1)
         self.assertEqual(self.count("deliveries"), 1)
 
     def test_message_cap_redirects_to_review(self):
@@ -290,6 +357,34 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.flow.recover(), 0)
         self.assertEqual(self.count("deliveries"), 1)
         self.assertEqual(self.count("errors"), 1)
+
+    def test_recovered_opt_out_applies_before_next_ingest_and_dispatch(self):
+        with patch.object(self.flow, "dispatch"):
+            offer = self.flow.handle("website", website("held-offer"))
+        with patch.object(self.flow.store, "connect", side_effect=sqlite3.OperationalError("unavailable")):
+            result = self.flow.handle("website", website("deferred-opt-out", "Unsubscribe"))
+            self.assertEqual(result["route"], "retry_queued")
+        def fail_if_called(_instructions, _message):
+            self.fail("an opted-out lead was sent to the model")
+
+        self.flow.agent = Agent(complete=fail_if_called)
+        recovered = self.flow.handle("website", website("fresh-event"))
+        self.assertEqual(recovered["route"], "opted_out")
+        self.assertEqual(recovered["lead_id"], offer["lead_id"])
+        self.assertEqual(self.count("deliveries"), 0)
+        self.assertEqual(self.flow.recover(), 0)
+
+    def test_conflicting_recovered_payload_does_not_block_ingest(self):
+        with patch.object(self.flow.store, "connect", side_effect=sqlite3.OperationalError("unavailable")):
+            self.flow.handle("website", website("same-id", "Need a website."))
+            self.flow.handle("website", website("same-id", HOT))
+        first = self.flow.handle("website", website("same-id", "Need a website."))
+        self.assertTrue(first["replayed"])
+        self.assertEqual(first["route"], "clarification")
+        self.assertTrue(any(error["reason"] == "conflicting_recovery_event"
+                            for error in inspect(self.flow, first["lead_id"])["errors"]))
+        self.assertEqual(self.flow.recover(), 0)
+        self.assertEqual(self.count("deliveries"), 1)
 
     def test_suppressed_pending_offer_never_delivers_after_optout(self):
         with patch.object(self.flow, "dispatch"):

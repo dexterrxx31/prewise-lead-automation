@@ -6,6 +6,8 @@ RISK = {
     "opt_out": (
         r"\b(?:unsubscribe|opt[ -]out|stop (?:messaging|contacting|emailing)(?: me)?|"
         r"(?:do not|don['’]t) (?:contact|email|message|call)(?: me)?|"
+        r"(?:take|remove) me (?:off|from) (?:your|the) (?:mailing )?list|"
+        r"no more (?:emails|messages|calls)|"
         r"contacto no deseado|no me (?:contacten|escriban|llamen)|mujhe (?:message|call) mat karo)\b"
     ),
     "sensitive": (
@@ -15,6 +17,7 @@ RISK = {
         r"(?:connect|transfer|refer|put) me (?:to|through to|in touch with) "
         r"(?:a |an )?(?:human|person|manager|someone|agent|representative)|"
         r"(?:need|want|request) (?:a |an )?(?:human|live agent|manager)|"
+        r"(?:can|could|may) (?:a |an )?(?:human|person|agent|manager) (?:take over|call me|help me|reply)|"
         r"hablar con (?:una persona|un humano|un agente)|queja|abogad[oa]|"
         r"(?:insaan|kisi agent|manager) se baat|shikayat)\b"
     ),
@@ -28,13 +31,30 @@ SERVICE = {
     "dashboard": r"\b(?:dash\s?board|analytics|reporting)\b",
     "app": r"\b(?:(?:mobile|web) app|application development)\b",
 }
-COLD = r"\b(?:student|school project|homework|just browsing|job opening|internship|buy followers|free followers|sell (?:you |a list of )?leads|pizza|plumbing|haircut|kitchen renovation)\b"
+NON_BUYER = (
+    r"\b(?:school project|homework|just browsing|job opening|internship|buy followers|"
+    r"free followers|sell (?:you |a list of )?leads|(?:i am|i['’]m|as) (?:a )?student)\b"
+)
+OUTSIDE_SERVICES = r"\b(?:pizza|plumbing|haircut|kitchen renovation)\b"
 INTEREST = r"\b(?:need|want|looking|interested|help|quote|pricing|cost|build|develop|hire|replace|chahiye|karwana|banwana|implement|deploy|launch|setup|set up|commission|necesit(?:o|amos)|interesa)\b"
 BUDGET = re.compile(
     r"(?:\b(?:INR|USD|EUR|GBP|Rs\.?)\s*|[$₹€£]\s*)\d+(?:,\d{3})*(?:\.\d+)?(?:\s*(?:k|lakhs?|lacs?|million)\b)?"
     r"|\b\d+(?:,\d{3})*(?:\.\d+)?(?:\s*(?:k|lakhs?|lacs?|million))?\s*(?:INR|USD|EUR|GBP|rupees)\b", re.I,
 )
 NO_FUNDS = r"\b(?:no budget|budget is (?:unknown|undecided|unconfirmed|not (?:set|approved))|budget (?:is )?TBD|not approved)\b"
+BUDGET_BEFORE = (
+    r"\b(?:budget(?:\s+(?:is|of|up to|cap is|ceiling is))?|presupuesto(?:\s+(?:de|es|es de))?|"
+    r"(?:we|i)\s+(?:have(?:\s+(?:allocated|approved|set aside))?|can\s+(?:spend|allocate|commit|approve))|"
+    r"we['’]ve (?:allocated|approved|set aside))\s*(?:[:=]\s*)?(?:(?:about|around|roughly|up to)\s+)?$"
+)
+BUDGET_AFTER = r"^\s*(?:is )?(?:approved|allocated|set aside|available)\b"
+QUESTION_START = r"^\s*(?:would|could|can|does|is|how|what)\b"
+PAST_PRICE = r"\b(?:previous|prior|old|earlier|last(?:\s+year['’]s)?)\s+(?:budget|estimate|quote|price)\b"
+COMPANY_CONTEXT = (
+    r"(?:^at|\b(?:work(?:ing)? (?:at|for)|(?:CEO|CTO|founder|director|owner) (?:at|of)|"
+    r"company(?: name| is)?|organization(?: name| is)?|business name))"
+)
+LOCATION_CONTEXT = r"\b(?:in|based in|based out of|located in|location(?: is)?|city(?: is)?)"
 NEAR = (
     r"\b(?:ASAP|urgent(?:ly)?|(?:this|next) (?:week|month)|(?:within|in) (?:a|one) month|"
     r"before month.end|(?:by|before) (?:this |next )?(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|"
@@ -81,33 +101,56 @@ def usable(match, message):
                 after.startswith("?") or has(r"^\s*(?:was|is)\s+(?:an? )?(?:example|hypothetical)", clause))
 
 
+def committed_budget(message):
+    if has(NO_FUNDS, message):
+        return None
+    for match in reversed(list(BUDGET.finditer(message))):
+        if not usable(match, message):
+            continue
+        before = re.split(r"[.!?;\n]", message[:match.start()])[-1]
+        after, *delimiter = re.split(r"([.!?;\n])", message[match.end():], maxsplit=1)
+        if has(PAST_PRICE, before) or (delimiter[:1] == ["?"] and has(QUESTION_START, before)):
+            continue
+        if has(BUDGET_BEFORE, before) or has(BUDGET_AFTER, after) or BUDGET.fullmatch(message):
+            return match.group().strip()
+    return None
+
+
+def contextual_entity(message, quote, context):
+    if not quote:
+        return None
+    value = re.escape(" ".join(quote.split()))
+    supported = has(context + r"(?:\s*[:=]\s*|\s+)" + value + r"(?!\w)", " ".join(message.split()))
+    return quote if supported else None
+
+
 def qualify(event, quotes, flag=None):
     # Command-bearing text has no authority over the commercial record.
     message = "" if flag == "injection" else event.model_text()
     quotes = quotes if flag != "injection" else {}
-    outside = has(COLD, message)
-    match = re.search(BUDGET, message)
-    budget = match.group().strip() if usable(match, message) and not has(NO_FUNDS, message) else None
+    need = service(message) or service(quotes.get("need"))
+    outside = has(NON_BUYER, message) or (not need and has(OUTSIDE_SERVICES, message))
+    budget = committed_budget(message)
     timing = None
     for label, pattern in (("near", NEAR), ("later", LATER)):
         for hit in re.finditer(pattern, message, re.I):
-            if usable(hit, message) and not has(REPLY_TIME, message[:hit.start()]) and not (
-                flag == "sensitive" and not service(message)
-            ):
+            if usable(hit, message) and not has(REPLY_TIME, message[:hit.start()]) and not (flag == "sensitive" and not need):
                 timing = label
                 break
         if timing:
             break
     role = re.search(ROLE, message, re.I)
     approver = bool(role) or has(APPROVER, quotes.get("decision_maker"))
-    need = service(message) or service(quotes.get("need"))
+    location = contextual_entity(message, quotes.get("location"), LOCATION_CONTEXT)
+    if has(NEAR, location) or has(LATER, location):
+        location = None
     return {
         "need": need if not outside else None,
         "budget": budget,
         "timeline": timing,
         "decision_maker": approver,
-        "company": event.company or quotes.get("company"),
-        "location": event.location or quotes.get("location"),
+        "company": event.company or contextual_entity(message, quotes.get("company"), COMPANY_CONTEXT),
+        "location": event.location or location,
         "in_scope": not outside,
         "interest": has(INTEREST, message),
     }

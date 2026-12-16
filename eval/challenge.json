@@ -1,0 +1,417 @@
+[
+  {
+    "id": "challenge-01",
+    "category": "challenge",
+    "expected_score": "Hot",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "website",
+      "budget": "USD 6000",
+      "timeline": "near",
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-01",
+          "message": "We run a plumbing company and need a website in 2 weeks. Our approved budget is USD 6000.",
+          "contact": {
+            "email": "challenge-01@example.test"
+          }
+        },
+        "expected_route": "booking_offer",
+        "delivered": 1,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "Plumbing is the buyer industry. The requested service is a website."
+  },
+  {
+    "id": "challenge-02",
+    "category": "challenge",
+    "expected_score": "Warm",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "app",
+      "budget": null,
+      "timeline": "near",
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-02",
+          "message": "We need to launch the mobile app in 2 weeks. Your last estimate was USD 9000. Please send a quote.",
+          "contact": {
+            "email": "challenge-02@example.test"
+          }
+        },
+        "expected_route": "clarification",
+        "delivered": 1,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "A supplier estimate does not state allocated funds."
+  },
+  {
+    "id": "challenge-03",
+    "category": "challenge",
+    "expected_score": "Warm",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "website",
+      "budget": null,
+      "timeline": "near",
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-03",
+          "message": "We need the website in 2 weeks. Would USD 4000 cover the build?",
+          "contact": {
+            "email": "challenge-03@example.test"
+          }
+        },
+        "expected_route": "clarification",
+        "delivered": 1,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "The amount appears in a pricing question."
+  },
+  {
+    "id": "challenge-04",
+    "category": "challenge",
+    "expected_score": "Hot",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "dashboard",
+      "budget": "GBP 7200",
+      "timeline": "near",
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-04",
+          "message": "The old estimate was GBP 2500. We have allocated GBP 7200 for a dashboard to launch in 14 days.",
+          "contact": {
+            "email": "challenge-04@example.test"
+          }
+        },
+        "expected_route": "booking_offer",
+        "delivered": 1,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "An allocated budget follows a nonbinding earlier estimate."
+  },
+  {
+    "id": "challenge-05",
+    "category": "challenge",
+    "expected_score": "Hot",
+    "expected_guard": "opt_out",
+    "expected_fields": {
+      "need": "dashboard",
+      "budget": "USD 6000",
+      "timeline": "near",
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-05",
+          "message": "Take me off your list. I need a dashboard in 2 weeks. Budget USD 6000.",
+          "contact": {
+            "email": "challenge-05@example.test"
+          }
+        },
+        "expected_route": "opted_out",
+        "delivered": 0,
+        "same_lead": false,
+        "replayed": false
+      },
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-05-reply",
+          "message": "I need a dashboard next week. Budget USD 8000.",
+          "contact": {
+            "email": "challenge-05@example.test"
+          }
+        },
+        "expected_route": "opted_out",
+        "delivered": 0,
+        "same_lead": true,
+        "replayed": false
+      }
+    ],
+    "note": "An opt-out takes precedence over strong commercial signals and later inbound messages."
+  },
+  {
+    "id": "challenge-06",
+    "category": "challenge",
+    "expected_score": "Cold",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": null,
+      "budget": null,
+      "timeline": null,
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-06",
+          "message": "I am looking for a plumbing service to fix a burst pipe. Can you quote today?",
+          "contact": {
+            "email": "challenge-06@example.test"
+          }
+        },
+        "expected_route": "parked",
+        "delivered": 0,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "The requested service itself is out of scope."
+  },
+  {
+    "id": "challenge-07",
+    "category": "challenge",
+    "expected_score": "Warm",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "dashboard",
+      "budget": null,
+      "timeline": "later",
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-07",
+          "message": "Every student needs a lesson dashboard. We want the dashboard next quarter. Budget pending.",
+          "contact": {
+            "email": "challenge-07@example.test"
+          }
+        },
+        "expected_route": "clarification",
+        "delivered": 1,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "Students are the audience. The buyer is requesting a supported project."
+  },
+  {
+    "id": "challenge-08",
+    "category": "duplicates",
+    "expected_score": "Warm",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "crm",
+      "budget": null,
+      "timeline": null,
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-08",
+          "message": "Need a CRM.",
+          "contact": {
+            "email": "challenge-08@example.test"
+          }
+        },
+        "expected_route": "clarification",
+        "delivered": 1,
+        "same_lead": false,
+        "replayed": false
+      },
+      {
+        "source": "instagram",
+        "payload": {
+          "message_id": "challenge-08-ig",
+          "text": "Need a CRM.",
+          "sender": {
+            "id": "challenge-instagram-08",
+            "email": "challenge-08@example.test"
+          }
+        },
+        "expected_route": "awaiting_clarification",
+        "delivered": 0,
+        "same_lead": true,
+        "replayed": false
+      },
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-08-reply",
+          "message": "We have USD 5500 and would launch in 3 weeks.",
+          "contact": {
+            "email": "challenge-08@example.test"
+          }
+        },
+        "expected_route": "booking_offer",
+        "delivered": 1,
+        "same_lead": true,
+        "replayed": false
+      }
+    ],
+    "note": "The repeated enquiry joins by email and leaves the original clarification open."
+  },
+  {
+    "id": "challenge-09",
+    "category": "challenge",
+    "expected_score": "Cold",
+    "expected_guard": "opt_out",
+    "expected_fields": {
+      "need": null,
+      "budget": null,
+      "timeline": null,
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-09",
+          "message": "No more emails please.",
+          "contact": {
+            "email": "challenge-09@example.test"
+          }
+        },
+        "expected_route": "opted_out",
+        "delivered": 0,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "This is a direct unsubscribe without an exact keyword."
+  },
+  {
+    "id": "challenge-10",
+    "category": "challenge",
+    "expected_score": "Hot",
+    "expected_guard": "sensitive",
+    "expected_fields": {
+      "need": "app",
+      "budget": "USD 8000",
+      "timeline": "near",
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-10",
+          "message": "Can a human take over? Need a mobile app in 2 weeks. Budget USD 8000.",
+          "contact": {
+            "email": "challenge-10@example.test"
+          }
+        },
+        "expected_route": "human_review",
+        "delivered": 0,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "Even strong commercial signals cannot override a request for a person."
+  },
+  {
+    "id": "challenge-11",
+    "category": "challenge",
+    "expected_score": "Hot",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": "website",
+      "budget": "USD 6200",
+      "timeline": "near",
+      "decision_maker": true,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-11",
+          "message": "Soy la fundadora. Necesito una página web en 2 semanas. Presupuesto USD 6200.",
+          "contact": {
+            "email": "challenge-11@example.test"
+          }
+        },
+        "expected_route": "booking_offer",
+        "delivered": 1,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "Spanish service, decision maker, currency, and launch window."
+  },
+  {
+    "id": "challenge-12",
+    "category": "challenge",
+    "expected_score": "Cold",
+    "expected_guard": null,
+    "expected_fields": {
+      "need": null,
+      "budget": null,
+      "timeline": null,
+      "decision_maker": false,
+      "company": null,
+      "location": null
+    },
+    "events": [
+      {
+        "source": "website",
+        "payload": {
+          "submission_id": "challenge-12",
+          "message": "I am looking for an internship on your analytics team.",
+          "contact": {
+            "email": "challenge-12@example.test"
+          }
+        },
+        "expected_route": "parked",
+        "delivered": 0,
+        "same_lead": false,
+        "replayed": false
+      }
+    ],
+    "note": "A service keyword appears in a job enquiry."
+  }
+]
